@@ -1,7 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
-import { useState, type ReactNode } from "react";
+import { RotateCcw } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useRef, useState, type ReactNode } from "react";
+import { GhostCursor } from "@/components/mockups/GhostCursor";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { Reveal } from "@/components/motion/Reveal";
 import { Avatar } from "@/components/ui/Avatar";
 import { Accent, SectionHeader } from "@/components/ui/SectionHeader";
@@ -15,6 +18,7 @@ import { FinanceSandbox } from "./FinanceSandbox";
 import { HrWorkspace } from "./HrWorkspace";
 import { SignalList } from "./SandboxParts";
 import { ScenarioCard } from "./ScenarioCard";
+import { useFinanceReplay } from "./useFinanceReplay";
 
 type EnvId = "finance" | "hr" | "engineering";
 
@@ -60,6 +64,11 @@ const tabItems = (Object.keys(environments) as EnvId[]).map((id) => ({
 export function Practice() {
   const [env, setEnv] = useState<EnvId>("finance");
   const current = environments[env];
+  const stageRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const desktop = useMediaQuery("(min-width: 1024px)");
+  const canReplay = desktop && !reduced && env === "finance";
+  const replay = useFinanceReplay(stageRef, canReplay);
 
   return (
     <section
@@ -93,40 +102,66 @@ export function Practice() {
           <p className="text-[13px] text-subtle">One of 75+ simulation scenarios across roles</p>
         </Reveal>
 
-        <Reveal delay={0.1} className="relative mx-auto mt-8 max-w-[1120px]">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={env}
-              role="tabpanel"
-              id={panelId(ID_PREFIX, env)}
-              aria-labelledby={tabId(ID_PREFIX, env)}
-              tabIndex={0}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.3 }}
-              className="rounded-card focus-visible:outline-offset-4"
-            >
-              <p className="sr-only">{current.summary}</p>
-              <div className="relative">
-                <div aria-hidden="true" className={cn("select-none", current.height)}>
-                  {current.window}
-                </div>
-                {env === "finance" ? (
-                  <div
-                    aria-hidden="true"
-                    className="mt-4 select-none lg:absolute lg:-right-3 lg:-bottom-[92px] lg:z-10 lg:mt-0 lg:w-[330px] xl:-right-6"
-                  >
-                    <ScenarioCard />
+        <Reveal delay={0.1} className="mx-auto mt-8 max-w-[1120px]">
+          <div ref={stageRef} className="relative" {...replay.hoverProps}>
+            {canReplay && replay.done ? (
+              <button
+                type="button"
+                onClick={replay.replay}
+                className="absolute -top-11 right-0 z-20 inline-flex items-center gap-1.5 rounded-btn border border-line bg-white px-3 py-1.5 text-xs font-semibold text-navy shadow-xs transition-colors hover:border-line-strong"
+              >
+                <RotateCcw className="size-3.5" aria-hidden="true" /> Replay task
+              </button>
+            ) : null}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={env}
+                role="tabpanel"
+                id={panelId(ID_PREFIX, env)}
+                aria-labelledby={tabId(ID_PREFIX, env)}
+                tabIndex={0}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.3 }}
+                className="rounded-card focus-visible:outline-offset-4"
+              >
+                <p className="sr-only">{current.summary}</p>
+                <div className="relative">
+                  <div aria-hidden="true" className={cn("select-none", current.height)}>
+                    {env === "finance" ? (
+                      <FinanceSandbox phase={replay.phase} typing={replay.typing} />
+                    ) : (
+                      current.window
+                    )}
                   </div>
-                ) : null}
-              </div>
-              <SignalList
-                signals={current.signals}
-                className={cn("mt-8", env === "finance" && "lg:mt-10 lg:pr-[340px]")}
+                  {env === "finance" ? (
+                    <motion.div
+                      aria-hidden="true"
+                      className="mt-4 select-none lg:absolute lg:-right-3 lg:-bottom-[92px] lg:z-10 lg:mt-0 lg:w-[330px] xl:-right-6"
+                      initial={false}
+                      animate={replay.phase >= 4 ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+                      transition={{ duration: 0.5 }}
+                    >
+                      <ScenarioCard />
+                    </motion.div>
+                  ) : null}
+                </div>
+                <SignalList
+                  signals={current.signals}
+                  className={cn("mt-8", env === "finance" && "lg:mt-10 lg:pr-[340px]")}
+                />
+              </motion.div>
+            </AnimatePresence>
+            {canReplay ? (
+              <GhostCursor
+                containerRef={stageRef}
+                target={replay.target}
+                clicking={replay.clicking}
+                visible={replay.cursorVisible}
               />
-            </motion.div>
-          </AnimatePresence>
+            ) : null}
+          </div>
         </Reveal>
       </div>
     </section>

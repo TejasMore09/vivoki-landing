@@ -39,6 +39,8 @@ export const copilotError = {
 export const formatCr = (value: number) => `${value < 0 ? "−" : value > 0 ? "+" : ""}${Math.abs(value).toFixed(1)}`;
 
 export const financeSandbox = {
+  /** Fictional client names in column B, shown only before Ananya redacts them. */
+  clients: ["Meridian Textiles", "Kaveri Foods", "Sahyadri Steel", "Eastline Retail"],
   app: "Halden Ledger",
   file: "Q3_Variance_Review.xlsx",
   task: "Q3 Variance Review",
