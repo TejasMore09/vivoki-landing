@@ -1,6 +1,7 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Assess } from "@/components/sections/assess/Assess";
+import { FinalCta } from "@/components/sections/cta/FinalCta";
 import { Evaluate } from "@/components/sections/evaluate/Evaluate";
 import { Hero } from "@/components/sections/hero/Hero";
 import { Learn } from "@/components/sections/learn/Learn";
@@ -16,6 +17,7 @@ export default function Home() {
         <Practice />
         <Learn />
         <Evaluate />
+        <FinalCta />
       </main>
       <Footer />
     </>
