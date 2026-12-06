@@ -12,12 +12,12 @@
   --color-app-raised: #111a36;
   --color-app-line: #151f3d;
   --color-accent: #168ff0;
-  --color-accent-strong: #0b74cc;
+  --color-accent-strong: #0a6fc2;
   --color-cyan: #02b7eb;
 
   /* Text */
   --color-body: #626b94;
-  --color-subtle: #8b93b5;
+  --color-subtle: #666e91;
 
   /* Surfaces */
   --color-line: #e3eaf3;
@@ -29,11 +29,11 @@
   --color-soft-mint: #eefbf7;
 
   /* Status (used inside product mockups) */
-  --color-success: #0f9d6e;
+  --color-success: #0b7f59;
   --color-success-soft: #e6f7f0;
-  --color-warn: #d97706;
+  --color-warn: #b45309;
   --color-warn-soft: #fef3e2;
-  --color-danger: #dc2626;
+  --color-danger: #c81e1e;
   --color-danger-soft: #fdecec;
 
   /* Radius */

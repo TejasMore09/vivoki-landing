@@ -99,7 +99,7 @@ export function MobileMenu({ open, onClose, returnFocusRef, activeId }: MobileMe
                       activeId === section.id ? "border-accent/40 bg-soft-cyan" : "border-line hover:bg-soft",
                     )}
                   >
-                    <span className="font-display text-xs font-bold text-accent tabular-nums">
+                    <span className="font-display text-xs font-bold text-accent-strong tabular-nums">
                       {stages[index].number}
                     </span>
                     <span className="flex-1">

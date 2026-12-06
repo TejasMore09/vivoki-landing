@@ -11,7 +11,7 @@ export function ScenarioCard({ className }: { className?: string }) {
   return (
     <div className={cn("rounded-card border border-line bg-white shadow-window", className)}>
       <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-2.5">
-        <p className="text-[10px] font-bold tracking-[0.16em] text-accent uppercase">Workplace scenario</p>
+        <p className="text-[10px] font-bold tracking-[0.16em] text-accent-strong uppercase">Workplace scenario</p>
         <span className="inline-flex items-center gap-0.5 text-[10.5px] font-medium text-subtle">
           <Hash className="size-3" aria-hidden="true" />
           {scenario.channel.replace("#", "")}

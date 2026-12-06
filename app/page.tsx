@@ -11,7 +11,8 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main id="top">
+      <main id="top" tabIndex={-1} className="outline-none">
+        {/* tabIndex lets the skip link move focus here, past the nav. */}
         <Hero />
         <Assess />
         <Practice />

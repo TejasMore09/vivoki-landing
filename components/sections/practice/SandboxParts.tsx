@@ -96,7 +96,7 @@ export function SignalList({ signals, className }: { signals: readonly Signal[];
         {signals.map((s, i) => (
           <li key={s.label} className="rounded-card border border-line bg-white px-4 py-3.5 shadow-xs">
             <p className="flex items-center gap-2 text-[13px] font-semibold text-navy">
-              <span className="font-display text-[10px] font-bold text-accent tabular-nums">0{i + 1}</span>
+              <span className="font-display text-[10px] font-bold text-accent-strong tabular-nums">0{i + 1}</span>
               {s.label}
             </p>
             <p className="mt-1 text-[13px] leading-snug text-body">{s.detail}</p>

@@ -191,7 +191,7 @@ function RegionCards() {
                 {formatCr(variance)} Cr
               </span>
             </div>
-            <p className="mt-0.5 text-[11px] text-subtle">
+            <p className="mt-0.5 text-[11px] text-body">
               Plan {row.plan.toFixed(1)} · Actual {row.actual.toFixed(1)}
             </p>
             {flagged ? (
@@ -226,7 +226,7 @@ function CopilotPanel({ phase, typing }: { phase: FinancePhase; typing: boolean 
               from="copilot"
               className={rise}
               avatar={
-                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-accent-strong text-white">
                   <Sparkles className="size-2.5" aria-hidden="true" />
                 </span>
               }

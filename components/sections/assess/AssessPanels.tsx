@@ -1,4 +1,4 @@
-﻿import { ArrowRight, Check, ChevronLeft, ChevronRight, Clock, Sparkles, TriangleExclamationPoint } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Clock, Sparkles, TriangleExclamationPoint } from "lucide-react";
 import { MeterBar } from "@/components/mockups/MeterBar";
 import { ScoreRing } from "@/components/mockups/ScoreRing";
 import { Chip } from "@/components/ui/Chip";
@@ -56,7 +56,7 @@ export function QuestionPanel({ dense = false, className }: PanelProps) {
               <span
                 className={cn(
                   "flex size-5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold",
-                  selected ? "bg-accent text-white" : "bg-soft text-subtle",
+                  selected ? "bg-accent-strong text-white" : "bg-soft text-subtle",
                 )}
               >
                 {String.fromCharCode(65 + i)}
@@ -182,7 +182,7 @@ export function FeedbackCard({ dense = false, className }: PanelProps) {
   return (
     <div className={cn(card(dense), className)}>
       <div className="flex items-center gap-2">
-        <span className="flex size-5 items-center justify-center rounded-full bg-accent text-white">
+        <span className="flex size-5 items-center justify-center rounded-full bg-accent-strong text-white">
           <Sparkles className="size-3" aria-hidden="true" />
         </span>
         <p className="text-[12px] font-bold text-navy">AI evaluation</p>

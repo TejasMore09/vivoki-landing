@@ -64,8 +64,8 @@ function WorkspaceBar({ stage, showStatus = true }: { stage: Stage; showStatus?:
         <Avatar person={persona} size="xs" className="ring-0" />
         <span className="truncate font-semibold text-navy">{persona.name}</span>
         <span className="hidden text-subtle sm:inline">{persona.role}</span>
-        <span className="text-line-strong">/</span>
-        <span className="font-semibold text-accent">{label}</span>
+        <span className="text-subtle">/</span>
+        <span className="font-semibold text-accent-strong">{label}</span>
       </div>
       {showStatus ? <Chip tone={status.tone}>{status.label}</Chip> : null}
     </div>
@@ -98,7 +98,7 @@ function StepBadge({ index, active }: { index: number; active: boolean }) {
     <span
       className={cn(
         "absolute -top-2.5 -left-2.5 flex size-6 items-center justify-center rounded-full font-display text-[9px] font-bold tabular-nums ring-4 ring-hero transition-colors duration-300",
-        active ? "bg-accent text-white" : "bg-white text-subtle shadow-xs",
+        active ? "bg-accent-strong text-white" : "bg-white text-subtle shadow-xs",
       )}
     >
       {stages[index].number}
@@ -150,14 +150,14 @@ function LearnCard() {
   return (
     <FloatingCard className="w-[228px]">
       <div className="flex items-center gap-2">
-        <span className="flex size-6 items-center justify-center rounded-full bg-accent text-white">
+        <span className="flex size-6 items-center justify-center rounded-full bg-accent-strong text-white">
           <Sparkles className="size-3" />
         </span>
         <p className="text-[11px] font-bold text-navy">AI Tutor</p>
         <span className="ml-auto text-[9px] text-subtle">just now</span>
       </div>
       <p className="mt-2 text-[11px] leading-snug text-navy">
-        Let&apos;s practice writing an AI-use caveat for your Q3 summary <span className="text-accent">→</span>
+        Let&apos;s practice writing an AI-use caveat for your Q3 summary <span className="text-accent-strong">→</span>
       </p>
       <div className="mt-2.5 flex items-center gap-2">
         <span className="text-[9.5px] font-medium whitespace-nowrap text-body">

@@ -22,7 +22,7 @@ export function ChatBubble({ from, name, avatar, tone = "light", className, chil
           <p
             className={cn(
               "mb-1 text-[9px] font-semibold tracking-wide uppercase",
-              dark ? "text-white/45" : "text-subtle",
+              dark ? "text-white/60" : "text-subtle",
             )}
           >
             {name}

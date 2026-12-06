@@ -183,6 +183,13 @@ Pattern kept: serif headline in navy with **one italic `#168FF0` phrase**.
 
 `#130047` is retired; use `#110045` everywhere.
 
+**Contrast (WCAG AA).** Small text must reach 4.5:1 on white and on the tints, so:
+
+- `#168FF0` stays the accent for fills, rings, bars and the large italic headline phrases (3:1 is enough for large text). Small accent text on light backgrounds, and white text on accent fills, use `#0A6FC2` (`accent-strong`).
+- Secondary text is `#666E91`.
+- Status colours in the mockups: success `#0B7F59`, warning `#B45309`, danger `#C81E1E`.
+- On dark panels, muted white text is at least 60% opacity.
+
 ### Radius
 - **12px** for cards and app windows.
 - 10px for buttons and inputs, 6px for chips (proposed, to keep a clear hierarchy).

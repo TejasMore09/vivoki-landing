@@ -11,7 +11,7 @@ const fileName = engineeringEnv.file.split("/").pop();
 function FileTree() {
   return (
     <div className="hidden w-[168px] shrink-0 border-r border-app-line bg-app py-3 md:block">
-      <p className="px-3 text-[9.5px] font-bold tracking-[0.16em] text-white/35 uppercase">Explorer</p>
+      <p className="px-3 text-[9.5px] font-bold tracking-[0.16em] text-white/60 uppercase">Explorer</p>
       <ul className="mt-2 space-y-0.5 font-mono text-[11px]">
         {engineeringEnv.tree.map((entry) => {
           const isFolder = entry.endsWith("/");
@@ -59,7 +59,7 @@ function Editor() {
               <div className={cn("flex items-center pr-3", line.flag && "bg-danger/12")}>
                 <span
                   className={cn(
-                    "w-10 shrink-0 border-l-2 pr-3 text-right text-white/30 tabular-nums",
+                    "w-10 shrink-0 border-l-2 pr-3 text-right text-white/50 tabular-nums",
                     line.flag ? "border-danger text-[#ff8a8a]" : "border-transparent",
                   )}
                 >
@@ -78,7 +78,7 @@ function Editor() {
                     {cast.engineer.initials}
                   </span>
                   <span>{comment.text}</span>
-                  <MessageSquare className="mt-0.5 ml-auto size-3 shrink-0 text-white/40" aria-hidden="true" />
+                  <MessageSquare className="mt-0.5 ml-auto size-3 shrink-0 text-white/60" aria-hidden="true" />
                 </div>
               ) : null}
             </Fragment>
@@ -86,7 +86,7 @@ function Editor() {
         })}
       </div>
       <div className="border-t border-app-line bg-app px-3 py-2.5 font-mono text-[11px] leading-relaxed">
-        <p className="mb-1 inline-flex items-center gap-1.5 font-sans text-[9.5px] font-bold tracking-[0.16em] text-white/35 uppercase">
+        <p className="mb-1 inline-flex items-center gap-1.5 font-sans text-[9.5px] font-bold tracking-[0.16em] text-white/60 uppercase">
           <TerminalSquare className="size-3" aria-hidden="true" /> Terminal
         </p>
         {engineeringEnv.terminal.map((line, i) => (

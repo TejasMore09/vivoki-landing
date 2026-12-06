@@ -82,7 +82,7 @@ export function RecapStrip() {
                   <motion.span
                     aria-hidden="true"
                     variants={tick}
-                    className="grid size-5 place-items-center rounded-full bg-accent text-white"
+                    className="grid size-5 place-items-center rounded-full bg-accent-strong text-white"
                   >
                     <Check className="size-3" strokeWidth={3} />
                   </motion.span>

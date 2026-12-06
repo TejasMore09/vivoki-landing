@@ -59,7 +59,7 @@ export function Hero() {
 
       <div className="relative container-page grid items-center gap-10 pt-10 pb-14 sm:pt-14 lg:min-h-[calc(100svh-72px)] lg:grid-cols-12 lg:gap-8 lg:py-12 xl:gap-12">
         <div className="mx-auto max-w-xl text-center lg:col-span-5 lg:mx-0 lg:max-w-none lg:text-left">
-          <p className="inline-block rounded-chip border border-line bg-soft px-3 py-1.5 text-[11px] font-bold tracking-[0.22em] text-accent uppercase motion-safe:animate-rise sm:text-xs">
+          <p className="inline-block rounded-chip border border-line bg-soft px-3 py-1.5 text-[11px] font-bold tracking-[0.22em] text-accent-strong uppercase motion-safe:animate-rise sm:text-xs">
             AI Skill Intelligence Platform
           </p>
 

@@ -26,7 +26,7 @@ export function CohortCard({ className }: { className?: string }) {
         </div>
         <p className="text-right leading-none">
           <span className="font-display text-[34px] font-bold text-navy tabular-nums">{cohortReadyPct}%</span>
-          <span className="ml-1 text-[13px] font-semibold text-accent">ready</span>
+          <span className="ml-1 text-[13px] font-semibold text-accent-strong">ready</span>
         </p>
       </div>
 
@@ -55,7 +55,7 @@ export function CohortCard({ className }: { className?: string }) {
           </li>
         ))}
         <li className="inline-flex items-center gap-1.5 text-body">
-          <span className="font-semibold text-accent">{persona.firstName}</span> is in Ready
+          <span className="font-semibold text-accent-strong">{persona.firstName}</span> is in Ready
         </li>
       </ul>
     </div>

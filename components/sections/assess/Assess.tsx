@@ -106,7 +106,7 @@ function StepText({ index, active = true }: { index: number; active?: boolean })
       <p
         className={cn(
           "font-display text-xs font-bold tabular-nums transition-colors duration-300",
-          active ? "text-accent" : "text-subtle",
+          active ? "text-accent-strong" : "text-subtle",
         )}
       >
         0{index + 1}

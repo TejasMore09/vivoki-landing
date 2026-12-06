@@ -17,7 +17,7 @@ export function LearnScreen({ compact = false }: { compact?: boolean }) {
             Module {currentModule.week} <span className="font-semibold text-subtle">of {learningPath.weeks}</span>
           </p>
         </div>
-        <span className="text-[10px] font-bold text-accent tabular-nums">{currentModule.progress}%</span>
+        <span className="text-[10px] font-bold text-accent-strong tabular-nums">{currentModule.progress}%</span>
       </div>
       <MeterBar value={currentModule.progress} height={4} />
 
@@ -38,7 +38,7 @@ export function LearnScreen({ compact = false }: { compact?: boolean }) {
                     className={cn(
                       "flex size-3.5 shrink-0 items-center justify-center rounded-full",
                       lesson.status === "done" && "bg-success text-white",
-                      lesson.status === "current" && "bg-accent text-white",
+                      lesson.status === "current" && "bg-accent-strong text-white",
                       lesson.status === "todo" && "border border-line-strong text-subtle",
                     )}
                   >
@@ -58,7 +58,7 @@ export function LearnScreen({ compact = false }: { compact?: boolean }) {
 
         <div className="flex flex-col gap-2 rounded-[10px] border border-line bg-soft/60 p-2.5">
           <p className="flex items-center gap-1.5 text-[9px] font-bold tracking-wide text-accent-strong uppercase">
-            <span className="flex size-4 items-center justify-center rounded-full bg-accent text-white">
+            <span className="flex size-4 items-center justify-center rounded-full bg-accent-strong text-white">
               <Sparkles className="size-2.5" aria-hidden="true" />
             </span>
             AI Tutor

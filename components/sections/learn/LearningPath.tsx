@@ -1,7 +1,15 @@
 "use client";
 
 import { Check, Lock, Play, Route } from "lucide-react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { useRef, useState } from "react";
 import { MeterBar } from "@/components/mockups/MeterBar";
 import { Chip } from "@/components/ui/Chip";
@@ -63,11 +71,13 @@ export function LearningPath({ className }: { className?: string }) {
   const listRef = useRef<HTMLOListElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 80%", "end 55%"] });
-  const fill = useTransform(scrollYProgress, (v) => (reduced ? MAX_FILL : v * MAX_FILL));
+  // Starts at 0 on server and client alike; only scroll events move it, so hydration always matches.
+  const fill = useMotionValue(0);
   const [reached, setReached] = useState(-1);
   // Driven by scroll position (fires for everyone as they scroll), so the first render matches the server.
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     const v = reduced ? MAX_FILL : p * MAX_FILL;
+    fill.set(v);
     const next = v <= 0.02 ? -1 : Math.min(Math.floor(v + 0.02), currentIndex);
     if (next !== reached) setReached(next);
   });
@@ -77,7 +87,7 @@ export function LearningPath({ className }: { className?: string }) {
   return (
     <div className={cn("flex flex-col rounded-card border border-line bg-white p-5 shadow-card sm:p-6", className)}>
       <div className="flex items-center justify-between gap-3">
-        <p className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.16em] text-accent uppercase">
+        <p className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.16em] text-accent-strong uppercase">
           <Route className="size-3.5" aria-hidden="true" /> Learning path
         </p>
         <Chip tone="warn">

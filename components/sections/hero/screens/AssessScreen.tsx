@@ -41,7 +41,7 @@ export function AssessScreen({ compact = false }: { compact?: boolean }) {
                 <span
                   className={cn(
                     "flex size-4 shrink-0 items-center justify-center rounded-full text-[8px] font-bold",
-                    selected ? "bg-accent text-white" : "bg-soft text-subtle",
+                    selected ? "bg-accent-strong text-white" : "bg-soft text-subtle",
                   )}
                 >
                   {String.fromCharCode(65 + i)}

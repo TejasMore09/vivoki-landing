@@ -31,7 +31,7 @@ function Curriculum() {
         <p className="mt-1 text-[13px] leading-snug font-semibold text-navy">{currentModule.title}</p>
         <div className="mt-2.5 flex items-center gap-2">
           <MeterBar value={currentModule.progress} height={4} />
-          <span className="text-[11px] font-bold text-accent tabular-nums">{currentModule.progress}%</span>
+          <span className="text-[11px] font-bold text-accent-strong tabular-nums">{currentModule.progress}%</span>
         </div>
       </div>
       <ul className="space-y-1 p-2">
@@ -47,7 +47,7 @@ function Curriculum() {
               className={cn(
                 "mt-px flex size-[18px] shrink-0 items-center justify-center rounded-full",
                 lesson.status === "done" && "bg-success text-white",
-                lesson.status === "current" && "bg-accent text-white",
+                lesson.status === "current" && "bg-accent-strong text-white",
                 lesson.status === "todo" && "border border-line-strong text-subtle",
               )}
             >
@@ -86,7 +86,7 @@ function Step({ index, shown, children }: { index: number; shown: boolean; child
 }
 
 const tutorAvatar = (
-  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-strong text-white">
     <Sparkles className="size-3" aria-hidden="true" />
   </span>
 );

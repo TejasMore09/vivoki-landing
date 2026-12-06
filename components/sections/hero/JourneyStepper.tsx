@@ -46,7 +46,7 @@ export function JourneyStepper({
             <span
               className={cn(
                 "block font-display text-[10px] font-bold tabular-nums transition-colors",
-                isActive ? "text-accent" : "text-subtle group-hover:text-accent",
+                isActive ? "text-accent-strong" : "text-subtle group-hover:text-accent-strong",
               )}
             >
               {stage.number}

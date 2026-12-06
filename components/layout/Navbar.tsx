@@ -20,6 +20,12 @@ export function Navbar() {
 
   return (
     <>
+      <a
+        href="#top"
+        className="sr-only rounded-btn bg-navy px-4 py-2.5 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]"
+      >
+        Skip to content
+      </a>
       <header className="sticky top-0 z-50 border-b border-line/70 bg-white/85 backdrop-blur-md">
         <nav aria-label="Main" className="container-page flex h-[72px] items-center justify-between gap-6">
           <a href="#top" className="shrink-0 rounded-btn" aria-label="Vivoki by IWIL Ignite, back to top">

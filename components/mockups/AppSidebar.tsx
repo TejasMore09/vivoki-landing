@@ -25,7 +25,7 @@ export function AppSidebar({ items, activeId, footer, className }: AppSidebarPro
     >
       <div>
         <div className="flex items-center gap-2 px-1.5 pt-0.5 pb-3">
-          <span className="flex size-6 items-center justify-center rounded-[7px] bg-accent font-serif text-sm text-white italic">
+          <span className="flex size-6 items-center justify-center rounded-[7px] bg-accent-strong font-serif text-sm text-white italic">
             V
           </span>
           <span className="leading-none">
@@ -35,7 +35,7 @@ export function AppSidebar({ items, activeId, footer, className }: AppSidebarPro
             </span>
           </span>
         </div>
-        <p className="px-1.5 pb-1.5 text-[8px] font-bold tracking-[0.18em] text-white/35 uppercase">Workspace</p>
+        <p className="px-1.5 pb-1.5 text-[8px] font-bold tracking-[0.18em] text-white/60 uppercase">Workspace</p>
         <ul className="space-y-0.5">
           {items.map((item) => {
             const active = item.id === activeId;
@@ -47,7 +47,7 @@ export function AppSidebar({ items, activeId, footer, className }: AppSidebarPro
                   active ? "border-[#3b82f6]/50 bg-[#1e3a8a]/50 text-white" : "border-transparent text-white/55",
                 )}
               >
-                <span className={cn("[&_svg]:size-3.5", active ? "text-[#7cc0f7]" : "text-white/45")}>{item.icon}</span>
+                <span className={cn("[&_svg]:size-3.5", active ? "text-[#7cc0f7]" : "text-white/60")}>{item.icon}</span>
                 {item.label}
               </li>
             );

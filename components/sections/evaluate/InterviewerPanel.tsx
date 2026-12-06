@@ -86,7 +86,7 @@ export function InterviewerPanel({ className }: { className?: string }) {
           </ol>
 
           <div className="mt-auto pt-5">
-            <p className="text-[10px] font-bold tracking-[0.16em] text-white/40 uppercase">Competencies observed</p>
+            <p className="text-[10px] font-bold tracking-[0.16em] text-white/60 uppercase">Competencies observed</p>
             <ul className="mt-2 flex flex-wrap gap-2">
               {interview.competencies.map((c) => {
                 const lit = revealed > c.lineIndex;
@@ -95,7 +95,7 @@ export function InterviewerPanel({ className }: { className?: string }) {
                     key={c.label}
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-semibold transition-colors duration-500",
-                      lit ? "border-accent/60 bg-accent/20 text-white" : "border-white/10 bg-white/4 text-white/40",
+                      lit ? "border-accent/60 bg-accent/20 text-white" : "border-white/10 bg-white/4 text-white/60",
                     )}
                   >
                     <Check

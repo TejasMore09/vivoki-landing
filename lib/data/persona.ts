@@ -16,7 +16,7 @@ export const persona: Person = {
   initials: "AR",
   role: "Senior Financial Analyst",
   team: "FP&A",
-  avatarClass: "bg-accent",
+  avatarClass: "bg-accent-strong",
 };
 
 export const cast = {

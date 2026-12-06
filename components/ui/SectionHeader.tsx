@@ -30,7 +30,7 @@ export function SectionHeader({
       <p
         className={cn(
           "text-[11px] font-bold tracking-[0.25em] uppercase sm:text-xs",
-          tone === "dark" ? "text-[#7cc0f7]" : "text-accent",
+          tone === "dark" ? "text-[#7cc0f7]" : "text-accent-strong",
         )}
       >
         {eyebrow}
