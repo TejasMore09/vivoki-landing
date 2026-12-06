@@ -14,8 +14,8 @@ export function EvaluateScreen({ compact = false, playing = true }: { compact?: 
       {compact ? null : (
         <div className="flex flex-col gap-2 rounded-[10px] bg-app bg-dots-dark p-3 text-white">
           <div className="flex items-center justify-between">
-            <p className="text-[8.5px] font-bold tracking-[0.16em] text-[#7cc0f7] uppercase">AI Interviewer</p>
-            <span className="text-[8.5px] text-white/50 tabular-nums">
+            <p className="text-[10px] font-bold tracking-[0.16em] text-[#7cc0f7] uppercase">AI Interviewer</p>
+            <span className="text-[10px] text-white/50 tabular-nums">
               Q{interview.questionNumber} of {interview.totalQuestions}
             </span>
           </div>
@@ -26,7 +26,7 @@ export function EvaluateScreen({ compact = false, playing = true }: { compact?: 
             <Waveform playing={playing} height={22} />
           </div>
           <p className="text-[10px] leading-snug text-white/85">“{interview.question}”</p>
-          <p className="rounded-[8px] bg-white/8 px-2 py-1.5 text-[9.5px] leading-snug text-white/70">
+          <p className="rounded-[8px] bg-white/8 px-2 py-1.5 text-[10px] leading-snug text-white/70">
             <span className="font-semibold text-white">Ananya:</span> {interview.transcript[2]}
           </p>
           <div className="mt-auto flex flex-wrap gap-1">
@@ -41,7 +41,7 @@ export function EvaluateScreen({ compact = false, playing = true }: { compact?: 
 
       <div className="flex flex-col gap-2 rounded-[10px] border border-line bg-white p-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[8.5px] font-bold tracking-[0.16em] text-subtle uppercase">{report.title}</p>
+          <p className="text-[10px] font-bold tracking-[0.16em] text-subtle uppercase">{report.title}</p>
           <Chip tone="success" icon={<BadgeCheck className="size-2.5" aria-hidden="true" />}>
             Verified
           </Chip>
@@ -50,7 +50,7 @@ export function EvaluateScreen({ compact = false, playing = true }: { compact?: 
           <ScoreRing value={readiness.week4} baseline={readiness.week0} size={58} stroke={5} />
           <div>
             <p className="font-display text-[14px] font-bold text-navy">{bandFor(readiness.week4)}</p>
-            <p className="text-[9.5px] text-body">
+            <p className="text-[10px] text-body">
               <span className="font-semibold text-success">+{readinessDelta}</span> since week 0 ({readiness.week0})
             </p>
           </div>
@@ -58,7 +58,7 @@ export function EvaluateScreen({ compact = false, playing = true }: { compact?: 
         <ul className="space-y-1.5">
           {domains.map((d) => (
             <li key={d.id}>
-              <div className="flex justify-between text-[9px]">
+              <div className="flex justify-between text-[10px]">
                 <span className="text-body">{d.label}</span>
                 <span className="font-bold text-navy tabular-nums">{d.week4}</span>
               </div>
@@ -66,7 +66,7 @@ export function EvaluateScreen({ compact = false, playing = true }: { compact?: 
             </li>
           ))}
         </ul>
-        <p className="mt-auto rounded-[7px] bg-success-soft px-2 py-1 text-[9px] font-semibold text-success">
+        <p className="mt-auto rounded-[7px] bg-success-soft px-2 py-1 text-[10px] font-semibold text-success">
           {report.recommendation}
         </p>
       </div>

@@ -10,7 +10,7 @@ export function LearnScreen({ compact = false }: { compact?: boolean }) {
     <div className="flex h-full flex-col gap-2.5">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-[8.5px] font-bold tracking-[0.16em] text-subtle uppercase">
+          <p className="text-[10px] font-bold tracking-[0.16em] text-subtle uppercase">
             Learning path · {learningPath.title}
           </p>
           <p className="mt-0.5 font-display text-[13px] font-bold text-navy">
@@ -30,7 +30,7 @@ export function LearnScreen({ compact = false }: { compact?: boolean }) {
                 <li
                   key={lesson.code}
                   className={cn(
-                    "flex items-center gap-1.5 rounded-[7px] px-1.5 py-1 text-[9.5px] leading-snug",
+                    "flex items-center gap-1.5 rounded-[7px] px-1.5 py-1 text-[10px] leading-snug",
                     lesson.status === "current" ? "bg-soft-cyan font-semibold text-navy" : "text-body",
                   )}
                 >
@@ -49,7 +49,7 @@ export function LearnScreen({ compact = false }: { compact?: boolean }) {
                     ) : null}
                   </span>
                   <span className="min-w-0 flex-1 truncate">{lesson.title}</span>
-                  <span className="text-[8.5px] text-subtle tabular-nums">{lesson.minutes}m</span>
+                  <span className="text-[10px] text-subtle tabular-nums">{lesson.minutes}m</span>
                 </li>
               ))}
             </ul>
@@ -57,7 +57,7 @@ export function LearnScreen({ compact = false }: { compact?: boolean }) {
         )}
 
         <div className="flex flex-col gap-2 rounded-[10px] border border-line bg-soft/60 p-2.5">
-          <p className="flex items-center gap-1.5 text-[9px] font-bold tracking-wide text-accent-strong uppercase">
+          <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-wide text-accent-strong uppercase">
             <span className="flex size-4 items-center justify-center rounded-full bg-accent-strong text-white">
               <Sparkles className="size-2.5" aria-hidden="true" />
             </span>
@@ -71,10 +71,10 @@ export function LearnScreen({ compact = false }: { compact?: boolean }) {
           <div className="flex items-center gap-1">
             {tutorConcept.map((step, i) => (
               <span key={step.label} className="flex items-center gap-1">
-                <span className="rounded-chip bg-navy px-1.5 py-0.5 text-[8.5px] font-semibold text-white">
+                <span className="rounded-chip bg-navy px-1.5 py-0.5 text-[10px] font-semibold text-white">
                   {step.label}
                 </span>
-                {i < tutorConcept.length - 1 ? <span className="text-[9px] text-subtle">→</span> : null}
+                {i < tutorConcept.length - 1 ? <span className="text-[10px] text-subtle">→</span> : null}
               </span>
             ))}
           </div>

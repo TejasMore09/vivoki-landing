@@ -1,7 +1,7 @@
 "use client";
 
 import { useInView } from "motion/react";
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useState, type RefObject } from "react";
 import { FINAL_PHASE, type FinancePhase } from "./FinanceSandbox";
 
 /** Script in 100 ms ticks: move, click, then the sandbox reacts. */
@@ -24,38 +24,30 @@ function targetAt(t: number) {
 }
 
 /**
- * Plays the finance task once when it first scrolls into view (desktop, motion
- * allowed). Hovering pauses it. Before arming, and wherever it can't run, the
- * sandbox shows its final state, so nothing is ever hidden from anyone.
+ * The sandbox always rests on its final, flagged state. The ghost-cursor
+ * replay runs only when someone presses "Replay task" (desktop, motion
+ * allowed), so scrolling past never leaves the mockup half-built. It pauses
+ * if the sandbox leaves the viewport and snaps back to the end state when done.
  */
 export function useFinanceReplay(ref: RefObject<HTMLElement | null>, enabled: boolean) {
   const [t, setT] = useState<number | null>(null);
-  const [hovered, setHovered] = useState(false);
-  const armed = useRef(false);
-  const near = useInView(ref, { margin: "300px 0px 300px 0px" });
-  const seen = useInView(ref, { amount: 0.45 });
+  const visible = useInView(ref, { amount: 0.2 });
 
-  // Rewind to the start just before the sandbox scrolls into view.
-  useEffect(() => {
-    if (!enabled || !near || armed.current) return;
-    const id = window.setTimeout(() => {
-      armed.current = true;
-      setT(0);
-    }, 0);
-    return () => window.clearTimeout(id);
-  }, [enabled, near]);
-
-  const running = enabled && t !== null && t < END && seen && !hovered;
+  const running = enabled && t !== null && t < END && visible;
   useEffect(() => {
     if (!running) return;
     const id = window.setInterval(() => setT((v) => (v === null ? v : Math.min(v + 1, END))), TICK_MS);
     return () => window.clearInterval(id);
   }, [running]);
 
-  const replay = useCallback(() => {
-    armed.current = true;
-    setT(0);
-  }, []);
+  // Finished: go back to the static end state (also hides the cursor).
+  useEffect(() => {
+    if (t !== END) return;
+    const id = window.setTimeout(() => setT(null), 0);
+    return () => window.clearTimeout(id);
+  }, [t]);
+
+  const replay = useCallback(() => setT(0), []);
 
   const active = enabled && t !== null;
   return {
@@ -64,11 +56,7 @@ export function useFinanceReplay(ref: RefObject<HTMLElement | null>, enabled: bo
     target: active && t < END ? targetAt(t) : null,
     clicking: active && CLICKS.includes(t),
     cursorVisible: active && t < 52,
-    done: active && t >= END,
+    playing: active,
     replay,
-    hoverProps: {
-      onMouseEnter: () => setHovered(true),
-      onMouseLeave: () => setHovered(false),
-    },
   };
 }

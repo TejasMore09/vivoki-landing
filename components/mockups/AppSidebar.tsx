@@ -28,14 +28,9 @@ export function AppSidebar({ items, activeId, footer, className }: AppSidebarPro
           <span className="flex size-6 items-center justify-center rounded-[7px] bg-accent-strong font-serif text-sm text-white italic">
             V
           </span>
-          <span className="leading-none">
-            <span className="block font-display text-[12px] font-bold text-white">Vivoki</span>
-            <span className="mt-0.5 block text-[7.5px] font-bold tracking-[0.12em] text-[#7cc0f7] uppercase">
-              Skill intelligence
-            </span>
-          </span>
+          <span className="font-display text-[13px] leading-none font-bold text-white">Vivoki</span>
         </div>
-        <p className="px-1.5 pb-1.5 text-[8px] font-bold tracking-[0.18em] text-white/60 uppercase">Workspace</p>
+        <p className="px-1.5 pb-1.5 text-[10px] font-bold tracking-[0.16em] text-white/60 uppercase">Workspace</p>
         <ul className="space-y-0.5">
           {items.map((item) => {
             const active = item.id === activeId;

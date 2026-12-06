@@ -5,6 +5,7 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { AppWindow } from "@/components/mockups/AppWindow";
 import { Waveform } from "@/components/mockups/Waveform";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { Avatar } from "@/components/ui/Avatar";
 import { interview } from "@/lib/data/evaluation";
 import { persona } from "@/lib/data/persona";
@@ -13,21 +14,30 @@ import { cn } from "@/lib/cn";
 const LINE_MS = 1400;
 const lines = interview.transcript;
 
-/** The AI interviewer: Ananya's answer appears line by line and competencies light up as she shows them. */
+/**
+ * The AI interviewer. On desktop, Ananya's answer appears line by line and
+ * competencies light up as she shows them. On tablets and phones the panel is
+ * tall and scrolled past quickly, so it settles on the full transcript and all
+ * lit chips just before it enters the viewport: never an empty dark block.
+ */
 export function InterviewerPanel({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "0px 0px -20% 0px" });
+  const approaching = useInView(ref, { margin: "0px 0px 240px 0px" });
+  const desktop = useMediaQuery("(min-width: 1024px)");
   const reduced = useReducedMotion();
   const [revealed, setRevealed] = useState(0);
+  const instant = reduced || !desktop;
 
   useEffect(() => {
-    if (!inView || revealed >= lines.length) return;
+    if (revealed >= lines.length) return;
+    if (instant ? !approaching : !inView) return;
     const id = window.setTimeout(
-      () => setRevealed(reduced ? lines.length : revealed + 1),
-      revealed === 0 ? 500 : LINE_MS,
+      () => setRevealed(instant ? lines.length : revealed + 1),
+      instant ? 0 : revealed === 0 ? 500 : LINE_MS,
     );
     return () => window.clearTimeout(id);
-  }, [inView, revealed, reduced]);
+  }, [inView, approaching, instant, revealed]);
 
   const speaking = inView && revealed < lines.length;
 

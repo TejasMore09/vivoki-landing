@@ -1,16 +1,4 @@
-"use client";
-
 import { Check, ClipboardCheck, Flag, Lock, Play, Route } from "lucide-react";
-import {
-  motion,
-  useMotionValue,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-  type MotionValue,
-} from "motion/react";
-import { useRef, useState } from "react";
 import { MeterBar } from "@/components/mockups/MeterBar";
 import { Chip } from "@/components/ui/Chip";
 import { assessment } from "@/lib/data/assessment";
@@ -23,10 +11,11 @@ import { cn } from "@/lib/cn";
 const modules = learningPath.modules;
 const currentIndex = modules.findIndex((m) => m.status === "in-progress");
 /**
- * How far the rail fills, in "segments": up to the current module plus its
- * progress (module 2 at 60% → 1.6). The scroll draws her real progress, no further.
+ * How far the rail is filled, in "segments": up to the current module plus its
+ * progress (module 2 at 60% → 1.6). Rendered as-is from first paint, so the
+ * path never shows up unstarted.
  */
-const MAX_FILL = currentIndex + (modules[currentIndex]?.progress ?? 0) / 100;
+const FILL = currentIndex + (modules[currentIndex]?.progress ?? 0) / 100;
 /** Where the path came from: one result from Assess and one from Practice, each feeding a week. */
 const pathSources = [
   {
@@ -72,33 +61,19 @@ function Node({ module, lit }: { module: LearningModule; lit: boolean }) {
   );
 }
 
-function Segment({ index, fill }: { index: number; fill: MotionValue<number> }) {
-  const scaleY = useTransform(fill, (v) => Math.min(Math.max(v - index, 0), 1));
+function Segment({ index }: { index: number }) {
+  const scale = Math.min(Math.max(FILL - index, 0), 1);
   return (
     <span
       aria-hidden="true"
       className="absolute top-[34px] bottom-0.5 left-[15px] w-0.5 overflow-hidden rounded-full bg-line"
     >
-      <motion.span className="absolute inset-0 origin-top rounded-full bg-accent" style={{ scaleY }} />
+      <span className="absolute inset-0 origin-top rounded-full bg-accent" style={{ transform: `scaleY(${scale})` }} />
     </span>
   );
 }
 
 export function LearningPath({ className }: { className?: string }) {
-  const listRef = useRef<HTMLOListElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 80%", "end 55%"] });
-  // Starts at 0 on server and client alike; only scroll events move it, so hydration always matches.
-  const fill = useMotionValue(0);
-  const [reached, setReached] = useState(-1);
-  // Driven by scroll position (fires for everyone as they scroll), so the first render matches the server.
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const v = reduced ? MAX_FILL : p * MAX_FILL;
-    fill.set(v);
-    const next = v <= 0.02 ? -1 : Math.min(Math.floor(v + 0.02), currentIndex);
-    if (next !== reached) setReached(next);
-  });
-
   const gap = domainById[weakestDomain.id];
 
   return (
@@ -116,13 +91,13 @@ export function LearningPath({ className }: { className?: string }) {
         {learningPath.weeks} weeks · {learningPath.source.toLowerCase()}
       </p>
 
-      <ol ref={listRef} className="mt-6">
+      <ol className="mt-6">
         {modules.map((m, i) => {
           const status = statusChip[m.status];
-          const lit = reached >= i;
+          const lit = i <= currentIndex;
           return (
             <li key={m.title} className="relative flex gap-4 pb-6 last:pb-0">
-              {i < modules.length - 1 ? <Segment index={i} fill={fill} /> : null}
+              {i < modules.length - 1 ? <Segment index={i} /> : null}
               <Node module={m} lit={lit} />
               <div className="min-w-0 flex-1 pt-0.5">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">

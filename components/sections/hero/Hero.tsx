@@ -1,7 +1,7 @@
 "use client";
 
 import { useInView, useReducedMotion, useScroll } from "motion/react";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, Check } from "lucide-react";
 import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Accent } from "@/components/ui/SectionHeader";
@@ -60,24 +60,25 @@ export function Hero() {
       </div>
 
       <div className="relative container-page grid items-center gap-10 pt-8 pb-14 sm:pt-12 lg:grid-cols-12 lg:gap-6 lg:pt-10 lg:pb-16 xl:gap-10">
-        <div className="mx-auto max-w-xl text-center lg:col-span-5 lg:mx-0 lg:max-w-none lg:text-left">
-          <p className="inline-block rounded-chip border border-line bg-soft px-3 py-1.5 text-[11px] font-bold tracking-[0.22em] text-accent-strong uppercase motion-safe:animate-rise sm:text-xs">
+        {/* 1024–1279: a narrower text column (4/8) so the composition stays large enough to read. */}
+        <div className="mx-auto max-w-xl text-center lg:col-span-4 lg:mx-0 lg:max-w-none lg:text-left xl:col-span-5">
+          <p className="inline-block rounded-chip border border-line bg-soft px-3 py-1.5 text-[11px] font-bold tracking-[0.22em] text-accent-strong uppercase motion-safe:animate-rise sm:text-xs lg:text-[10.5px] lg:tracking-[0.16em] xl:text-xs xl:tracking-[0.22em]">
             AI Skill Intelligence Platform
           </p>
 
           <h1
             id="hero-title"
-            className="mt-5 font-serif text-[40px] leading-[1.05] tracking-[-0.025em] text-balance text-navy motion-safe:animate-lift sm:text-[52px] lg:text-[52px] xl:text-[60px]"
+            className="mt-5 font-serif text-[40px] leading-[1.05] tracking-[-0.025em] text-balance text-navy motion-safe:animate-lift sm:text-[52px] lg:text-[42px] xl:text-[60px]"
           >
             From AI readiness to <Accent>real capability.</Accent>
           </h1>
 
-          <p className="mt-5 text-base leading-relaxed text-pretty text-body motion-safe:animate-rise motion-safe:[animation-delay:120ms] sm:text-lg">
+          <p className="mt-5 text-base leading-relaxed text-pretty text-body motion-safe:animate-rise motion-safe:[animation-delay:120ms] sm:text-lg lg:text-base xl:text-lg">
             Assess your teams, let them practice real work in job simulations, close gaps with an AI tutor, and verify
             readiness with AI interviews, all on one connected platform.
           </p>
 
-          <div className="mt-7 flex flex-col gap-3 motion-safe:animate-rise motion-safe:[animation-delay:220ms] sm:flex-row sm:justify-center lg:justify-start">
+          <div className="mt-7 flex flex-col gap-3 motion-safe:animate-rise motion-safe:[animation-delay:220ms] sm:flex-row sm:justify-center lg:flex-col lg:justify-start xl:flex-row">
             <ButtonLink href={links.demo} external>
               Book a demo
               <ArrowRight
@@ -105,17 +106,21 @@ export function Hero() {
             <JourneyStepper activeIndex={activeIndex} onSelect={setActiveIndex} running={running} interval={CYCLE_MS} />
           </div>
 
-          <ul className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-subtle lg:justify-start">
-            {trustPoints.map((point, i) => (
-              <li key={point} className="flex items-center gap-4">
-                {i > 0 ? <span aria-hidden="true" className="size-1 rounded-full bg-line-strong" /> : null}
+          {/* Each point carries its own tick, so a wrapped line never starts with a stray separator. */}
+          <ul className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-subtle lg:justify-start">
+            {trustPoints.map((point) => (
+              <li key={point} className="flex items-center gap-1.5 whitespace-nowrap">
+                <Check className="size-3.5 text-accent-strong" aria-hidden="true" />
                 {point}
               </li>
             ))}
           </ul>
         </div>
 
-        <div {...holdHandlers} className="lg:col-span-7 lg:-mr-4 xl:-mr-10">
+        <div
+          {...holdHandlers}
+          className="w-full min-[1360px]:-mr-10 md:mx-auto md:max-w-[660px] lg:col-span-8 lg:mx-0 lg:-mr-4 lg:w-auto lg:max-w-none xl:col-span-7 xl:-mr-6"
+        >
           <div className="hidden md:block">
             <HeroComposition activeIndex={activeIndex} scrollProgress={scrollYProgress} reduced={reduced} />
           </div>

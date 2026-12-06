@@ -2,11 +2,13 @@
 
 A concept landing page for [Vivoki](https://vivoki.ai) by IWIL Ignite. Today's site presents Vivoki mainly as an assessment. This page presents it as one connected platform that **assesses** people, lets them **practice** real work, helps them **learn** what they're missing, and **evaluates** them with an AI interviewer.
 
-**Live:** _link added once the Vercel deploy is live_ · **Repo:** [github.com/TejasMore09/vivoki-landing](https://github.com/TejasMore09/vivoki-landing)
+**Live:** [vivokiai.vercel.app](https://vivokiai.vercel.app) · **Repo:** [github.com/TejasMore09/vivoki-landing](https://github.com/TejasMore09/vivoki-landing)
 
 ![Hero at 1440px: headline, journey stepper and the tilted product composition](docs/screenshots/desktop-hero.png)
 
-> Concept redesign by Tejas More. Every person, company and score on the page is illustrative. The site is set to `noindex`, so it can't be mistaken for, or compete with, the real vivoki.ai.
+> Concept redesign by Tejas More. Every person, company and score on the page is illustrative.
+>
+> **`noindex` is deliberate.** It keeps this concept out of search results so it never competes with the real vivoki.ai. It's also the only reason Lighthouse's SEO score is below 90: the one failing audit is "page is blocked from indexing".
 
 ---
 
@@ -35,7 +37,7 @@ The brief asks for one employee followed through all four steps. Here that's **A
 All of this lives in typed modules under [`lib/data/`](lib/data), so no section has its own copy of a number. The readiness index is *computed* as the mean of the four domain scores in [`persona.ts`](lib/data/persona.ts), so 62 and 81 can't drift between sections. The final CTA recaps the four numbers, and they come from the same source.
 
 Practice has two more tracks, so the story isn't only about finance:
-- **HR:** Meera audits an AI-ranked shortlist that penalises career gaps.
+- **HR:** Meera audits an AI-ranked shortlist that penalizes career gaps.
 - **Engineering:** Karan reviews an AI-suggested function with a hard-coded key and an unsafe SQL query.
 
 ### Brand decisions
@@ -43,7 +45,7 @@ Practice has two more tracks, so the story isn't only about finance:
 Every value was read from vivoki.ai's computed styles, not guessed. The full reference, with sources, is in [`docs/BRAND.md`](docs/BRAND.md). The main calls:
 
 - **Headline font.** Their headline uses `ui-serif`, which renders as New York on a Mac, Georgia on Windows and Times elsewhere. I swapped in **Gelasio**, which has the same metrics as Georgia, so the look stays and is the same on every device. **Inter** is kept for body text and **Sora** for mockup headings, as on the live site.
-- **Colours.** Navy `#110045`, accent `#168FF0`, the app's dark sidebar `#0A1128` and their four soft tints are all kept. The near-duplicate navy `#130047` is retired.
+- **Colors.** Navy `#110045`, accent `#168FF0`, the app's dark sidebar `#0A1128` and their four soft tints are all kept. The near-duplicate navy `#130047` is retired.
 - **Contrast fixes (WCAG AA).** Small accent text uses a darker `#0A6FC2`. Secondary text and the mockups' status colours are darkened so all visible text reaches 4.5:1.
 - **Logo.** There's no Vivoki logo file (I checked the usual paths). So the wordmark is set in type, followed by "by" and the real IWIL Ignite logo.
 - **Favicon and share image.** The site currently uses the default Vercel favicon. The new favicon (a Gelasio "V") and the share image are generated in code with `next/og`.
@@ -58,8 +60,8 @@ Motion here has to explain the product, not just decorate it. Only `transform` a
 | Hero | **Auto-cycling journey.** The stepper moves through the four steps every 3.5 s, and the app window and matching side card change with it. It pauses on hover or focus, when the hero is off screen, and when the tab is hidden. | All four steps are visible from the first frame. The cycle shows they belong to one product. |
 | Hero | **Depth.** The composition sits in a slight 3D tilt, with side cards at different depths. It tilts toward the pointer on desktop and **flattens as you scroll**. | Gives the hero presence without a 3D library. |
 | Assess | **Scroll-linked walkthrough.** The assessment window stays pinned while three steps scroll past. Each step lights up its part of the UI (question, score, breakdown). | Explains three features without three screenshots. |
-| Practice | **Task replay.** A ghost cursor redacts the client column, prompts the copilot and flags the wrong cell. The checklist ticks in step, then the CFO's message slides in. There's a "Replay task" button. | Shows that people *do the work*, not just answer questions. |
-| Learn | **Scroll-linked path.** The path's progress line fills as you scroll, and each week lights up as the line reaches it. The tutor chat plays in order. | The path reads as progress over time. |
+| Practice | **Task replay, on request.** The sandbox always shows the finished, flagged state. "Replay task" plays it back: a ghost cursor redacts the client column, prompts the copilot and flags the wrong cell, the checklist ticks in step, then the CFO's message slides in. | Shows that people *do the work*, without ever leaving the mockup half-built for someone scrolling past. |
+| Learn | **Her real progress, always.** The path renders with Week 1 done and Week 2 at 60% from the first paint. The tutor chat plays in order. | The path reads as progress she has already made, never as an empty plan. |
 | Evaluate | **Week 0 → Week 4.** The report animates from baseline to verified. The score counts up in fixed-width numbers, so nothing shifts. A toggle lets you compare. | The before and after is the payoff of the whole story. |
 | Final CTA | **Recap.** The four step cards light up one after another. | Ends on the full journey in one line. |
 

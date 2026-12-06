@@ -68,7 +68,7 @@ function WorkspaceBar({ stage, showStatus = true }: { stage: Stage; showStatus?:
   return (
     <div className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-line bg-white px-3.5">
       <div className="flex min-w-0 items-center gap-2 text-[11px]">
-        <Avatar person={persona} size="xs" className="ring-0" />
+        <Avatar person={persona} size="xs" className="text-[10px] ring-0" />
         <span className="truncate font-semibold text-navy">{persona.name}</span>
         <span className="hidden text-subtle sm:inline">{persona.role}</span>
         <span className="text-subtle">/</span>
@@ -105,7 +105,7 @@ function StepBadge({ index, active }: { index: number; active: boolean }) {
     <span
       className={cn(
         // z-20: the card's backdrop blur creates its own layer, which would otherwise paint over the badge.
-        "absolute -top-3 left-3 z-20 flex size-6 items-center justify-center rounded-full font-display text-[9px] font-bold tabular-nums ring-4 ring-hero transition-colors duration-300",
+        "absolute -top-3 left-3 z-20 flex size-6 items-center justify-center rounded-full font-display text-[10px] font-bold tabular-nums ring-4 ring-hero transition-colors duration-300",
         active ? "bg-accent-strong text-white" : "bg-white text-subtle shadow-xs",
       )}
     >
@@ -116,11 +116,13 @@ function StepBadge({ index, active }: { index: number; active: boolean }) {
 
 function AssessCard() {
   return (
-    <FloatingCard className="w-[200px]">
+    <FloatingCard className="w-[214px]">
       <div className="flex items-center gap-3">
         <ScoreRing value={readiness.week0} size={54} stroke={5} />
         <div className="min-w-0">
-          <p className="text-[9px] font-bold tracking-[0.14em] text-subtle uppercase">Readiness index</p>
+          <p className="text-[10px] font-bold tracking-[0.1em] whitespace-nowrap text-subtle uppercase">
+            Readiness index
+          </p>
           <p className="mt-0.5 font-display text-[14px] font-bold text-navy">{bandFor(readiness.week0)}</p>
           <Chip tone="warn" className="mt-1">
             Week 0 baseline
@@ -148,7 +150,7 @@ function PracticeCard() {
       </div>
       <div className="mt-2.5 flex items-center justify-between">
         <Chip tone="accent">Q3 variance sandbox</Chip>
-        <span className="text-[9.5px] font-medium text-subtle">Task 3 of 4</span>
+        <span className="text-[10px] font-medium text-subtle">Task 3 of 4</span>
       </div>
     </FloatingCard>
   );
@@ -162,13 +164,13 @@ function LearnCard() {
           <Sparkles className="size-3" />
         </span>
         <p className="text-[11px] font-bold text-navy">AI Tutor</p>
-        <span className="ml-auto text-[9px] text-subtle">just now</span>
+        <span className="ml-auto text-[10px] text-subtle">just now</span>
       </div>
       <p className="mt-2 text-[11px] leading-snug text-navy">
         Let&apos;s practice writing an AI-use caveat for your Q3 summary <span className="text-accent-strong">→</span>
       </p>
       <div className="mt-2.5 flex items-center gap-2">
-        <span className="text-[9.5px] font-medium whitespace-nowrap text-body">
+        <span className="text-[10px] font-medium whitespace-nowrap text-body">
           Module {currentModule.week} · {currentModule.progress}%
         </span>
         <MeterBar value={currentModule.progress} height={4} />
@@ -179,10 +181,10 @@ function LearnCard() {
 
 function EvaluateCard() {
   return (
-    <FloatingCard tone="dark" glow className="w-[216px]">
+    <FloatingCard tone="dark" glow="lg" className="w-[216px]">
       <div className="flex items-center justify-between">
-        <p className="text-[9px] font-bold tracking-[0.14em] text-[#7cc0f7] uppercase">Readiness report</p>
-        <span className="inline-flex items-center gap-1 rounded-chip bg-success/20 px-1.5 py-0.5 text-[9px] font-semibold text-[#5ee0b0]">
+        <p className="text-[10px] font-bold tracking-[0.14em] text-[#7cc0f7] uppercase">Readiness report</p>
+        <span className="inline-flex items-center gap-1 rounded-chip bg-success/20 px-1.5 py-0.5 text-[10px] font-semibold text-[#5ee0b0]">
           <BadgeCheck className="size-2.5" /> Verified
         </span>
       </div>
@@ -202,13 +204,15 @@ function EvaluateCard() {
 /**
  * Positions in design px. Cards sit in the bands above and below the window, never
  * over it, so no live content is hidden. `drift` is the scroll parallax; `z` is the
- * card's depth in front of the window. Clockwise loop: Assess → Practice → Learn → Evaluate.
+ * card's depth in front of the window. Cards are inset from the edges so the 3D
+ * perspective never pushes them outside the frame. Clockwise loop:
+ * Assess → Practice → Learn → Evaluate. The Evaluate card is the payoff, so it is never dimmed.
  */
-const satellites: { stage: Stage; className: string; card: ReactNode; drift: number; z: number }[] = [
-  { stage: "assess", className: "left-[8px] top-[10px]", card: <AssessCard />, drift: -50, z: 60 },
-  { stage: "practice", className: "right-[4px] top-[4px]", card: <PracticeCard />, drift: -80, z: 40 },
-  { stage: "learn", className: "right-0 bottom-[6px]", card: <LearnCard />, drift: -30, z: 80 },
-  { stage: "evaluate", className: "left-0 bottom-0", card: <EvaluateCard />, drift: -65, z: 110 },
+const satellites: { stage: Stage; className: string; card: ReactNode; drift: number; z: number; keep?: boolean }[] = [
+  { stage: "assess", className: "left-[22px] top-[14px]", card: <AssessCard />, drift: -50, z: 40 },
+  { stage: "practice", className: "right-[18px] top-[8px]", card: <PracticeCard />, drift: -80, z: 30 },
+  { stage: "learn", className: "right-[14px] bottom-[10px]", card: <LearnCard />, drift: -30, z: 50 },
+  { stage: "evaluate", className: "left-[16px] bottom-[6px]", card: <EvaluateCard />, drift: -65, z: 70, keep: true },
 ];
 
 /** Dashed loop joining the four cards; the segment leading into the active stage lights up. */
@@ -357,6 +361,7 @@ export function HeroComposition({ activeIndex, scrollProgress, reduced }: HeroCo
               scrollProgress={scrollProgress}
               drift={s.drift * depth}
               z={s.z}
+              keep={s.keep}
             >
               {s.card}
             </Satellite>
@@ -373,11 +378,13 @@ interface SatelliteProps {
   className: string;
   drift: number;
   z: number;
+  /** Never dimmed (the Evaluate payoff card). */
+  keep?: boolean;
   scrollProgress: MotionValue<number>;
   children: ReactNode;
 }
 
-function Satellite({ index, active, className, drift, z, scrollProgress, children }: SatelliteProps) {
+function Satellite({ index, active, className, drift, z, keep = false, scrollProgress, children }: SatelliteProps) {
   const y = useTransform(scrollProgress, [0, 1], [0, drift]);
   return (
     <motion.div className={cn("absolute z-10", className)} style={{ y, z }}>
@@ -386,22 +393,15 @@ function Satellite({ index, active, className, drift, z, scrollProgress, childre
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6, delay: 0.7 + index * 0.12 }}
       >
+        {/* Inactive cards dim only slightly; the active one lifts. */}
         <motion.div
           className="relative"
           initial={false}
-          animate={{ scale: active ? 1.04 : 1 }}
+          animate={{ scale: active ? 1.04 : 1, opacity: active || keep ? 1 : 0.9 }}
           transition={{ duration: 0.45 }}
         >
           <StepBadge index={index} active={active} />
           {children}
-          {/* Inactive cards are washed out by a pale veil, not by opacity, so the loop line behind never shows through. */}
-          <motion.span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 rounded-card bg-hero/45"
-            initial={false}
-            animate={{ opacity: active ? 0 : 1 }}
-            transition={{ duration: 0.45 }}
-          />
         </motion.div>
       </motion.div>
     </motion.div>
@@ -413,7 +413,11 @@ export function HeroCompositionMobile({ activeIndex }: { activeIndex: number }) 
   const active = stages[activeIndex].id;
   return (
     <div aria-hidden="true" className="select-none">
-      <AppWindow title={<>Vivoki · {company.name}</>} className="h-[400px]" bodyClassName="flex flex-col bg-[#fafbfd]">
+      <AppWindow
+        title={<>Vivoki · {company.name}</>}
+        className="h-[456px] min-[360px]:h-[430px]"
+        bodyClassName="flex flex-col bg-[#fafbfd]"
+      >
         <WorkspaceBar stage={active} />
         <ScreenStage stage={active} compact />
       </AppWindow>
@@ -421,14 +425,14 @@ export function HeroCompositionMobile({ activeIndex }: { activeIndex: number }) 
         <FloatingCard className="flex items-center gap-2.5 p-2.5">
           <ScoreRing value={readiness.week0} size={44} stroke={4} />
           <div>
-            <p className="text-[9px] font-bold tracking-[0.12em] text-subtle uppercase">Week 0</p>
+            <p className="text-[10px] font-bold tracking-[0.12em] text-subtle uppercase">Week 0</p>
             <p className="font-display text-[12px] font-bold text-navy">{bandFor(readiness.week0)}</p>
           </div>
         </FloatingCard>
         <FloatingCard tone="dark" glow className="flex items-center gap-2.5 p-2.5">
           <ScoreRing value={readiness.week4} baseline={readiness.week0} size={44} stroke={4} tone="dark" />
           <div>
-            <p className="text-[9px] font-bold tracking-[0.12em] text-[#7cc0f7] uppercase">Week 4</p>
+            <p className="text-[10px] font-bold tracking-[0.12em] text-[#7cc0f7] uppercase">Week 4</p>
             <p className="font-display text-[12px] font-bold">{bandFor(readiness.week4)}</p>
           </div>
         </FloatingCard>

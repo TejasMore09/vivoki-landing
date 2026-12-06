@@ -103,14 +103,16 @@ export function Practice() {
         </Reveal>
 
         <Reveal delay={0.1} className="mx-auto mt-8 max-w-[1120px]">
-          <div ref={stageRef} className="relative" {...replay.hoverProps}>
-            {canReplay && replay.done ? (
+          <div ref={stageRef} className="relative">
+            {canReplay ? (
               <button
                 type="button"
                 onClick={replay.replay}
-                className="absolute -top-11 right-0 z-20 inline-flex items-center gap-1.5 rounded-btn border border-line bg-white px-3 py-1.5 text-xs font-semibold text-navy shadow-xs transition-colors hover:border-line-strong"
+                disabled={replay.playing}
+                className="absolute -top-11 right-0 z-20 inline-flex items-center gap-1.5 rounded-btn border border-line bg-white px-3 py-1.5 text-xs font-semibold text-navy shadow-xs transition-colors hover:border-line-strong disabled:cursor-default disabled:text-subtle"
               >
-                <RotateCcw className="size-3.5" aria-hidden="true" /> Replay task
+                <RotateCcw className="size-3.5" aria-hidden="true" />
+                {replay.playing ? "Replaying…" : "Replay task"}
               </button>
             ) : null}
             <AnimatePresence mode="wait" initial={false}>
@@ -130,7 +132,7 @@ export function Practice() {
                 <div className="relative">
                   <div aria-hidden="true" className={cn("select-none", current.height)}>
                     {env === "finance" ? (
-                      <FinanceSandbox phase={replay.phase} typing={replay.typing} />
+                      <FinanceSandbox phase={replay.phase} typing={replay.typing} live={replay.playing} />
                     ) : (
                       current.window
                     )}
@@ -138,7 +140,7 @@ export function Practice() {
                   {env === "finance" ? (
                     <motion.div
                       aria-hidden="true"
-                      className="mt-4 select-none lg:absolute lg:right-3 lg:-bottom-[120px] lg:z-10 lg:mt-0 lg:w-[300px] xl:w-[320px] 2xl:-right-6 2xl:w-[330px]"
+                      className="mt-4 select-none lg:absolute lg:right-0 lg:-bottom-[120px] lg:z-10 lg:mt-0 lg:w-[280px] xl:right-3 xl:w-[320px] 2xl:-right-6 2xl:w-[330px]"
                       initial={false}
                       animate={replay.phase >= 4 ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
                       transition={{ duration: 0.5 }}

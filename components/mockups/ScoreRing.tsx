@@ -75,7 +75,7 @@ export function ScoreRing({
         </span>
         <span
           className={cn("mt-0.5 font-medium", dark ? "text-white/50" : "text-subtle")}
-          style={{ fontSize: Math.max(7, size * 0.12) }}
+          style={{ fontSize: Math.max(10, size * 0.12) }}
         >
           {label}
         </span>

@@ -10,7 +10,7 @@ export function PracticeScreen({ compact = false }: { compact?: boolean }) {
     <div className="flex h-full flex-col gap-2.5">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-[8.5px] font-bold tracking-[0.16em] text-subtle uppercase">
+          <p className="text-[10px] font-bold tracking-[0.16em] text-subtle uppercase">
             Sandbox · {financeSandbox.app}
           </p>
           <p className="mt-0.5 font-display text-[13px] font-bold text-navy">{financeSandbox.task}</p>
@@ -21,7 +21,7 @@ export function PracticeScreen({ compact = false }: { compact?: boolean }) {
       <div className={cn("grid gap-2.5", !compact && "grid-cols-[1.3fr_1fr]")}>
         <div className="space-y-2">
           <table className="w-full overflow-hidden rounded-[8px] border border-line text-[10px] tabular-nums">
-            <thead className="bg-soft text-[8.5px] tracking-wide text-subtle uppercase">
+            <thead className="bg-soft text-[10px] tracking-wide text-subtle uppercase">
               <tr>
                 <th className="px-2 py-1.5 text-left font-semibold">Region</th>
                 <th className="px-2 py-1.5 text-right font-semibold">Plan</th>
@@ -64,7 +64,7 @@ export function PracticeScreen({ compact = false }: { compact?: boolean }) {
           </table>
 
           <div className="rounded-[8px] border border-accent/25 bg-soft-cyan px-2.5 py-2 text-[10px] leading-snug text-navy">
-            <p className="flex items-center gap-1 text-[8.5px] font-bold tracking-wide text-accent-strong uppercase">
+            <p className="flex items-center gap-1 text-[10px] font-bold tracking-wide text-accent-strong uppercase">
               <Sparkles className="size-2.5" aria-hidden="true" /> Copilot
             </p>
             <p className="mt-1">
@@ -77,7 +77,7 @@ export function PracticeScreen({ compact = false }: { compact?: boolean }) {
 
         {compact ? null : (
           <div className="rounded-[10px] border border-line bg-white p-1.5">
-            <p className="px-2 pt-1 pb-1.5 text-[8.5px] font-bold tracking-[0.14em] text-subtle uppercase">
+            <p className="px-2 pt-1 pb-1.5 text-[10px] font-bold tracking-[0.14em] text-subtle uppercase">
               Your tasks · 3 of 4
             </p>
             <ul className="space-y-0.5">

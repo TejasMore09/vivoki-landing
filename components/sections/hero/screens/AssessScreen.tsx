@@ -2,7 +2,7 @@ import { Clock } from "lucide-react";
 import { MeterBar } from "@/components/mockups/MeterBar";
 import { Chip } from "@/components/ui/Chip";
 import { assessment } from "@/lib/data/assessment";
-import { domainById, domains } from "@/lib/data/persona";
+import { domainById } from "@/lib/data/persona";
 import { cn } from "@/lib/cn";
 
 /** Hero screen 1: an assessment in progress (question 14 of 40). */
@@ -12,14 +12,15 @@ export function AssessScreen({ compact = false }: { compact?: boolean }) {
     <div className="flex h-full flex-col gap-2.5">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-[8.5px] font-bold tracking-[0.16em] text-subtle uppercase">{assessment.title}</p>
+          <p className="text-[10px] font-bold tracking-[0.16em] text-subtle uppercase">{assessment.title}</p>
           <p className="mt-0.5 font-display text-[13px] font-bold text-navy">
             Question {q.number} <span className="font-semibold text-subtle">of {assessment.totalQuestions}</span>
           </p>
         </div>
         <Chip icon={<Clock className="size-2.5" aria-hidden="true" />}>{assessment.timeLeft}</Chip>
       </div>
-      <MeterBar value={(q.number / assessment.totalQuestions) * 100} height={4} />
+      {/* On phones the progress bar is dropped so all four answers fit the window. */}
+      {compact ? null : <MeterBar value={(q.number / assessment.totalQuestions) * 100} height={4} />}
 
       <div className="rounded-[10px] border border-line bg-white p-3 shadow-xs">
         <div className="flex flex-wrap gap-1.5">
@@ -40,7 +41,7 @@ export function AssessScreen({ compact = false }: { compact?: boolean }) {
               >
                 <span
                   className={cn(
-                    "flex size-4 shrink-0 items-center justify-center rounded-full text-[8px] font-bold",
+                    "flex size-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold",
                     selected ? "bg-accent-strong text-white" : "bg-soft text-subtle",
                   )}
                 >
@@ -52,22 +53,6 @@ export function AssessScreen({ compact = false }: { compact?: boolean }) {
           })}
         </ul>
       </div>
-
-      {compact ? null : (
-        <div className="mt-auto grid grid-cols-4 gap-2.5 rounded-[10px] bg-soft px-3 py-2">
-          {domains.map((d) => (
-            <div key={d.id}>
-              <div className="flex items-baseline justify-between">
-                <span className="text-[8.5px] font-medium text-body">{d.short}</span>
-                <span className={cn("text-[10px] font-bold tabular-nums", d.week0 < 50 ? "text-warn" : "text-navy")}>
-                  {d.week0}
-                </span>
-              </div>
-              <MeterBar value={d.week0} height={3} tone={d.week0 < 50 ? "warn" : "accent"} className="mt-1 bg-white" />
-            </div>
-          ))}
-        </div>
-      )}
     </div>
   );
 }

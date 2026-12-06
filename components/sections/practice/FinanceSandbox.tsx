@@ -19,7 +19,8 @@ export const FINAL_PHASE: FinancePhase = 4;
 
 const columns = ["A", "B", "C", "D", "E", "F", "G"];
 const headers = ["Region", "Client", "Accounts", "Plan ₹Cr", "Actual ₹Cr", "Variance", "Note"];
-const rise = "motion-safe:animate-rise";
+/** Entry animation only while the replay runs; the resting state never fades in. */
+const rise = "motion-safe:group-data-[live=true]/sandbox:animate-rise";
 
 function tasksFor(phase: FinancePhase): Task[] {
   const all = financeSandbox.tasks;
@@ -280,7 +281,15 @@ function ActionLog({ phase }: { phase: FinancePhase }) {
   );
 }
 
-export function FinanceSandbox({ phase = FINAL_PHASE, typing = false }: { phase?: FinancePhase; typing?: boolean }) {
+export function FinanceSandbox({
+  phase = FINAL_PHASE,
+  typing = false,
+  live = false,
+}: {
+  phase?: FinancePhase;
+  typing?: boolean;
+  live?: boolean;
+}) {
   return (
     <AppWindow
       title={
@@ -291,7 +300,7 @@ export function FinanceSandbox({ phase = FINAL_PHASE, typing = false }: { phase?
       className="lg:h-full"
       bodyClassName="flex flex-col lg:flex-row"
     >
-      <div className="flex min-w-0 flex-1 flex-col bg-[#fafbfd]">
+      <div data-live={live} className="group/sandbox flex min-w-0 flex-1 flex-col bg-[#fafbfd]">
         <ToolMenuBar
           items={["File", "Edit", "View", "Data", "Copilot"]}
           right={
