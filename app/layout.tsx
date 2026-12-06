@@ -27,7 +27,13 @@ const sora = Sora({
 const description =
   "Vivoki assesses your teams, lets them practice real work in job simulations, closes gaps with an AI tutor, and verifies readiness with AI interviews, on one connected platform.";
 
+/** Absolute base for the OG image URL: the Vercel production domain when deployed, localhost otherwise. */
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Vivoki — From AI readiness to real capability",
   description,
   applicationName: "Vivoki",
