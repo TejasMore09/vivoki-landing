@@ -7,12 +7,13 @@ export const links = {
   home: "https://vivoki.ai",
 } as const;
 
-/** In-page section anchors, in journey order. Used by the nav and the footer. */
+/** In-page section anchors: the four journey steps, then the organization view. Used by the nav and the footer. */
 export const sectionLinks = [
   { id: "assess", label: "Assess" },
   { id: "practice", label: "Practice" },
   { id: "learn", label: "Learn" },
   { id: "evaluate", label: "Evaluate" },
+  { id: "organizations", label: "Organizations" },
 ] as const;
 
 export type SectionId = (typeof sectionLinks)[number]["id"];

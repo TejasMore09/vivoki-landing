@@ -9,6 +9,12 @@ import { links, sectionLinks } from "@/lib/links";
 import { cn } from "@/lib/cn";
 import { Wordmark } from "./Wordmark";
 
+/** Number and one-line hint per menu entry: the four journey steps, then the organization view. */
+const menuMeta = [
+  ...stages.map((s) => ({ number: s.number, verb: s.verb })),
+  { number: "05", verb: "See every team at once" },
+];
+
 interface MobileMenuProps {
   open: boolean;
   onClose: () => void;
@@ -100,11 +106,11 @@ export function MobileMenu({ open, onClose, returnFocusRef, activeId }: MobileMe
                     )}
                   >
                     <span className="font-display text-xs font-bold text-accent-strong tabular-nums">
-                      {stages[index].number}
+                      {menuMeta[index].number}
                     </span>
                     <span className="flex-1">
                       <span className="block font-serif text-xl text-navy">{section.label}</span>
-                      <span className="block text-sm text-body">{stages[index].verb}</span>
+                      <span className="block text-sm text-body">{menuMeta[index].verb}</span>
                     </span>
                     <ArrowRight className="size-4 text-subtle" aria-hidden="true" />
                   </a>

@@ -40,6 +40,24 @@ Practice has two more tracks, so the story isn't only about finance:
 - **HR:** Meera audits an AI-ranked shortlist that penalizes career gaps.
 - **Engineering:** Karan reviews an AI-suggested function with a hard-coded key and an unsafe SQL query.
 
+### After the journey: the buyer's view and their questions
+
+Two sections sit between Evaluate and the final CTA, for the person who signs the contract.
+
+**05 · For organizations.** An admin dashboard for Halden Financial, built in code. Before designing it I studied the HR dashboard in vivoki.ai's organization sandbox. It has useful pieces (headline tiles, a 4-domain profile, maturity bands), but it competes with itself: six colored badges in the sidebar, four header buttons in different colors, a radar chart whose values are repeated underneath, and nothing that says what to do next. This version keeps the useful data and drops the noise:
+
+- **Four KPI tiles:** 540 employees assessed, 312 ready for AI rollout (58%), average readiness 66, 1,284 simulations completed.
+- **A department × domain heatmap** (Finance, HR, Engineering, Sales, Operations against the four core domains) on a single soft blue scale. Compliance & Ethics is the palest column and is labeled "Weakest" (company average 56).
+- **Top gaps across the company**, each with the number of people affected.
+- **Recommended next:** one learning path per team with an owner, most urgent team first.
+- **One color does the work.** Blue for data, amber only for the weakest domain, navy for text.
+- **Consistent with the story.** Every total is derived from the department rows in [`organization.ts`](lib/data/organization.ts). Finance includes the FP&A cohort from Evaluate (27 of 38 ready, 71%), and Finance's recommended path is Ananya's "Responsible AI for Finance".
+- **Phones:** KPI tiles go 2×2 and the heatmap becomes one card per department with four small bars.
+
+**FAQ.** "Questions, *answered.*" Five questions a buyer asks, answered only with claims the page already makes (4 domains, 40 questions in about 45 minutes, free, verified certificate). It's an accessible accordion (button + region pattern, first item open), and the last answer links to the demo form.
+
+"Organizations" is in the nav, the mobile menu and the footer.
+
 ### Brand decisions
 
 Every value was read from vivoki.ai's computed styles, not guessed. The full reference, with sources, is in [`docs/BRAND.md`](docs/BRAND.md). The main calls:
@@ -63,6 +81,7 @@ Motion here has to explain the product, not just decorate it. Only `transform` a
 | Practice | **Task replay, on request.** The sandbox always shows the finished, flagged state. "Replay task" plays it back: a ghost cursor redacts the client column, prompts the copilot and flags the wrong cell, the checklist ticks in step, then the CFO's message slides in. | Shows that people *do the work*, without ever leaving the mockup half-built for someone scrolling past. |
 | Learn | **Her real progress, always.** The path renders with Week 1 done and Week 2 at 60% from the first paint. The tutor chat plays in order. | The path reads as progress she has already made, never as an empty plan. |
 | Evaluate | **Week 0 → Week 4.** The report animates from baseline to verified. The score counts up in fixed-width numbers, so nothing shifts. A toggle lets you compare. | The before and after is the payoff of the whole story. |
+| Organizations | **Settle in.** The KPI tiles count up once and the heatmap rows fade in one after another. The dashboard shows its final numbers until it's about to scroll in, so it's never caught half-built. | Numbers land as the reader arrives, without turning the dashboard into a show. |
 | Final CTA | **Recap.** The four step cards light up one after another. | Ends on the full journey in one line. |
 
 ---
@@ -125,10 +144,10 @@ components/
   mockups/           AppWindow, AppSidebar, ScoreRing, MeterBar, ChatBubble,
                      ChecklistItem, FloatingCard, GhostCursor, Waveform
   motion/            MotionProvider, Reveal
-  sections/          hero/ assess/ practice/ learn/ evaluate/ cta/
+  sections/          hero/ assess/ practice/ learn/ evaluate/ organizations/ faq/ cta/
 hooks/               useActiveSection, useAutoCycle, useMediaQuery, useFitScale
 lib/
-  data/              persona, assessment, practice, learning, evaluation (typed mock data)
+  data/              persona, assessment, practice, learning, evaluation, organization, faq (typed mock data)
   types.ts  links.ts  og.ts  cn.ts
 assets/fonts/        TTFs for next/og (Gelasio and Geist, both SIL OFL)
 docs/                BRAND.md (brand reference), REQUIREMENTS.md, reference/ and screenshots/
