@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Vivoki design tokens. Values come from docs/BRAND.md ("Decisions for the redesign").
+ * Static values live in @theme; font families point at next/font CSS variables via @theme inline.
+ */
+@theme {
+  /* Brand */
+  --color-navy: #110045;
+  --color-navy-hover: #1d0a5e;
+  --color-app: #0a1128;
+  --color-app-raised: #111a36;
+  --color-app-line: #151f3d;
+  --color-accent: #168ff0;
+  --color-accent-strong: #0b74cc;
+  --color-cyan: #02b7eb;
+
+  /* Text */
+  --color-body: #626b94;
+  --color-subtle: #8b93b5;
+
+  /* Surfaces */
+  --color-line: #e3eaf3;
+  --color-line-strong: #cbd5e1;
+  --color-hero: #fafcff;
+  --color-soft: #f4f8fc;
+  --color-soft-cyan: #ebf7fd;
+  --color-soft-lavender: #f3f0fc;
+  --color-soft-mint: #eefbf7;
+
+  /* Status (used inside product mockups) */
+  --color-success: #0f9d6e;
+  --color-success-soft: #e6f7f0;
+  --color-warn: #d97706;
+  --color-warn-soft: #fef3e2;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fdecec;
+
+  /* Radius */
+  --radius-chip: 6px;
+  --radius-btn: 10px;
+  --radius-card: 12px;
+
+  /* Shadows (window + glow + button are taken from the current vivoki.ai) */
+  --shadow-window: 0 20px 50px -12px rgb(0 0 0 / 0.1);
+  --shadow-card: 0 10px 30px -12px rgb(17 0 69 / 0.18), 0 2px 6px -2px rgb(17 0 69 / 0.06);
+  --shadow-glow: 0 10px 30px -5px rgb(22 143 240 / 0.3);
+  --shadow-btn: 0 4px 6px -1px rgb(17 0 69 / 0.15), 0 2px 4px -2px rgb(17 0 69 / 0.15);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-gelasio), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgb(22 143 240 / 0.2);
+    color: var(--color-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1240px;
+  padding-inline: 1rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Faint dot grid used behind the hero and on dark mockup panels. */
+@utility bg-dots {
+  background-image: radial-gradient(rgb(17 0 69 / 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility bg-dots-dark {
+  background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
