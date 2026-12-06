@@ -61,6 +61,15 @@ export const tutorThread: ChatMessage[] = [
   { from: "tutor", text: "Let's practice writing that caveat. Three steps:" },
 ];
 
+/** Shorter exchange for the hero's compact Learn screen. */
+export const tutorThreadShort: ChatMessage[] = [
+  { from: "user", text: "Why flag the West figure instead of fixing it quietly?" },
+  {
+    from: "tutor",
+    text: `So the CFO knows Copilot was wrong. You caught a ₹${copilotError.gap} Cr gap. Let's turn it into a caveat.`,
+  },
+];
+
 export const tutorConcept = ["Verify", "Annotate", "Escalate"] as const;
 
 export const tutorQuickReplies = ["Show an example", "Quiz me"] as const;
