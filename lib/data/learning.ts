@@ -70,6 +70,13 @@ export const tutorThreadShort: ChatMessage[] = [
   },
 ];
 
-export const tutorConcept = ["Verify", "Annotate", "Escalate"] as const;
+export const tutorConcept = [
+  { label: "Verify", detail: "Check AI figures against the source" },
+  { label: "Annotate", detail: "Mark what was wrong and the fix" },
+  { label: "Escalate", detail: "Tell the reader before they rely on it" },
+] as const;
+
+/** The tutor grounds its answers in the learner's own sandbox evidence. */
+export const tutorCitation = `From your Q3 sandbox · ₹${copilotError.gap} Cr error caught`;
 
 export const tutorQuickReplies = ["Show an example", "Quiz me"] as const;

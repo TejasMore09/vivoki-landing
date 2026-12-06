@@ -70,8 +70,10 @@ export function LearnScreen({ compact = false }: { compact?: boolean }) {
           ))}
           <div className="flex items-center gap-1">
             {tutorConcept.map((step, i) => (
-              <span key={step} className="flex items-center gap-1">
-                <span className="rounded-chip bg-navy px-1.5 py-0.5 text-[8.5px] font-semibold text-white">{step}</span>
+              <span key={step.label} className="flex items-center gap-1">
+                <span className="rounded-chip bg-navy px-1.5 py-0.5 text-[8.5px] font-semibold text-white">
+                  {step.label}
+                </span>
                 {i < tutorConcept.length - 1 ? <span className="text-[9px] text-subtle">→</span> : null}
               </span>
             ))}
