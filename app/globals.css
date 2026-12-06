@@ -27,6 +27,8 @@
   --color-soft-cyan: #ebf7fd;
   --color-soft-lavender: #f3f0fc;
   --color-soft-mint: #eefbf7;
+  /* Slightly deeper tint for the Evaluate band, so the page ends on a distinct note before the CTA. */
+  --color-soft-deep: #ebf2fb;
 
   /* Status (used inside product mockups) */
   --color-success: #0b7f59;
@@ -45,6 +47,8 @@
   --shadow-window: 0 20px 50px -12px rgb(0 0 0 / 0.1);
   --shadow-card: 0 10px 30px -12px rgb(17 0 69 / 0.18), 0 2px 6px -2px rgb(17 0 69 / 0.06);
   --shadow-glow: 0 10px 30px -5px rgb(22 143 240 / 0.3);
+  /* Larger brand glow for the one or two key cards in each section. */
+  --shadow-glow-lg: 0 28px 70px -22px rgb(22 143 240 / 0.4), 0 10px 28px -14px rgb(17 0 69 / 0.14);
   --shadow-btn: 0 4px 6px -1px rgb(17 0 69 / 0.15), 0 2px 4px -2px rgb(17 0 69 / 0.15);
 
   /* Motion: CSS intro animations run at first paint, before hydration. */
@@ -60,6 +64,29 @@
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+
+  /* Hero gradient mesh: three soft colour fields drifting slowly (transform only). */
+  --animate-mesh-a: mesh-a 22s ease-in-out infinite alternate;
+  --animate-mesh-b: mesh-b 26s ease-in-out infinite alternate;
+  --animate-mesh-c: mesh-c 30s ease-in-out infinite alternate;
+
+  @keyframes mesh-a {
+    to {
+      transform: translate3d(-8%, 6%, 0) scale(1.12);
+    }
+  }
+
+  @keyframes mesh-b {
+    to {
+      transform: translate3d(10%, -8%, 0) scale(0.92);
+    }
+  }
+
+  @keyframes mesh-c {
+    to {
+      transform: translate3d(-6%, -10%, 0) scale(1.08);
     }
   }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Lock, Play, Route } from "lucide-react";
+import { Check, ClipboardCheck, Flag, Lock, Play, Route } from "lucide-react";
 import {
   motion,
   useMotionValue,
@@ -13,7 +13,9 @@ import {
 import { useRef, useState } from "react";
 import { MeterBar } from "@/components/mockups/MeterBar";
 import { Chip } from "@/components/ui/Chip";
+import { assessment } from "@/lib/data/assessment";
 import { learningPath } from "@/lib/data/learning";
+import { copilotError } from "@/lib/data/practice";
 import { domainById, weakestDomain } from "@/lib/data/persona";
 import type { LearningModule } from "@/lib/types";
 import { cn } from "@/lib/cn";
@@ -25,6 +27,21 @@ const currentIndex = modules.findIndex((m) => m.status === "in-progress");
  * progress (module 2 at 60% → 1.6). The scroll draws her real progress, no further.
  */
 const MAX_FILL = currentIndex + (modules[currentIndex]?.progress ?? 0) / 100;
+/** Where the path came from: one result from Assess and one from Practice, each feeding a week. */
+const pathSources = [
+  {
+    stage: "Assess",
+    icon: ClipboardCheck,
+    text: `Missed ${assessment.privacyItems.missed} of ${assessment.privacyItems.total} data-privacy items`,
+    week: modules[0].week,
+  },
+  {
+    stage: "Practice",
+    icon: Flag,
+    text: `Caught a ₹${copilotError.gap} Cr Copilot error`,
+    week: modules[currentIndex].week,
+  },
+];
 
 const statusChip: Record<LearningModule["status"], { label: string; tone: "success" | "accent" | "neutral" }> = {
   complete: { label: "Complete", tone: "success" },
@@ -134,7 +151,22 @@ export function LearningPath({ className }: { className?: string }) {
         })}
       </ol>
 
-      <div className="mt-auto pt-6">
+      {/* Wide screens only, where the tutor window beside this card is taller: shows where the path came from. */}
+      <div className="mt-5 hidden rounded-[10px] border border-line px-3.5 py-3 xl:block">
+        <p className="text-[10px] font-bold tracking-[0.16em] text-subtle uppercase">Built from her results</p>
+        <ul className="mt-2 space-y-1.5">
+          {pathSources.map((source) => (
+            <li key={source.stage} className="flex items-center gap-2.5 text-[13px]">
+              <source.icon className="size-3.5 shrink-0 text-accent-strong" aria-hidden="true" />
+              <span className="w-[58px] shrink-0 font-semibold text-navy">{source.stage}</span>
+              <span className="min-w-0 truncate text-body">{source.text}</span>
+              <span className="ml-auto shrink-0 text-xs text-subtle">→ Week {source.week}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-auto pt-5">
         <div className="flex items-center justify-between gap-3 rounded-[10px] bg-soft px-4 py-3 text-[13px]">
           <span className="text-body">Target by week {learningPath.weeks}</span>
           <span className="font-semibold text-navy tabular-nums">

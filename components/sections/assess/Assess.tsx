@@ -87,7 +87,7 @@ export function Assess() {
               </div>
             </MobileStep>
             <MobileStep index={1}>
-              <ScoreCard className="shadow-card" />
+              <ScoreCard className="shadow-glow-lg" />
             </MobileStep>
             <MobileStep index={2}>
               <MobileBreakdown />
@@ -136,7 +136,7 @@ function DesktopStep({
   return (
     <li
       ref={ref}
-      className="flex min-h-[60svh] items-center first:min-h-[46svh] first:items-start first:pt-12 last:min-h-[64svh]"
+      className="flex min-h-[40svh] items-center first:min-h-[30svh] first:items-start first:pt-10 last:min-h-[50svh] last:items-start last:pt-[8svh]"
     >
       <div
         className={cn(
@@ -180,7 +180,7 @@ function Region({ focused, className, children }: { focused: boolean; className?
     <motion.div
       className={cn("relative", className)}
       initial={false}
-      animate={{ opacity: focused ? 1 : 0.5, scale: focused ? 1.02 : 1 }}
+      animate={{ opacity: focused ? 1 : 0.7, scale: focused ? 1.02 : 1 }}
       transition={{ duration: 0.5 }}
     >
       {children}
@@ -197,7 +197,7 @@ function Region({ focused, className, children }: { focused: boolean; className?
 
 function AssessWindow({ activeStep, barsShown }: { activeStep: number; barsShown: boolean }) {
   return (
-    <AppWindow title={<>Vivoki Assess · {company.name}</>} className="select-none" bodyClassName="bg-[#fafbfd]">
+    <AppWindow glow title={<>Vivoki Assess · {company.name}</>} className="select-none" bodyClassName="bg-[#fafbfd]">
       <div className="flex h-12 items-center justify-between gap-3 border-b border-line bg-white px-4">
         <div className="flex min-w-0 items-center gap-2 text-[12px]">
           <Avatar person={persona} size="sm" className="ring-0" />

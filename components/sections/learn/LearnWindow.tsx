@@ -169,7 +169,7 @@ function TutorChat() {
 
 export function LearnWindow({ className }: { className?: string }) {
   return (
-    <AppWindow title={<>Vivoki Learn · {learningPath.title}</>} className={className} bodyClassName="flex">
+    <AppWindow glow title={<>Vivoki Learn · {learningPath.title}</>} className={className} bodyClassName="flex">
       <Curriculum />
       <TutorChat />
     </AppWindow>

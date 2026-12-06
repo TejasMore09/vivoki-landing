@@ -52,12 +52,14 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-dots [mask-image:radial-gradient(ellipse_at_72%_45%,black,transparent_70%)]"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-48 right-[-12%] size-[720px] rounded-full bg-[radial-gradient(circle,rgb(22_143_240/0.13),transparent_65%)]"
-      />
+      {/* Gradient mesh: soft brand-blue, cyan and lavender fields drifting slowly behind everything. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-56 right-[-10%] size-[760px] rounded-full bg-[radial-gradient(closest-side,rgb(22_143_240/0.16),transparent)] motion-safe:animate-mesh-a" />
+        <div className="absolute top-[30%] right-[22%] size-[560px] rounded-full bg-[radial-gradient(closest-side,rgb(2_183_235/0.11),transparent)] motion-safe:animate-mesh-b" />
+        <div className="absolute -bottom-64 -left-40 size-[680px] rounded-full bg-[radial-gradient(closest-side,rgb(124_92_214/0.08),transparent)] motion-safe:animate-mesh-c" />
+      </div>
 
-      <div className="relative container-page grid items-center gap-10 pt-10 pb-14 sm:pt-14 lg:min-h-[calc(100svh-72px)] lg:grid-cols-12 lg:gap-8 lg:py-12 xl:gap-12">
+      <div className="relative container-page grid items-center gap-10 pt-8 pb-14 sm:pt-12 lg:grid-cols-12 lg:gap-6 lg:pt-10 lg:pb-16 xl:gap-10">
         <div className="mx-auto max-w-xl text-center lg:col-span-5 lg:mx-0 lg:max-w-none lg:text-left">
           <p className="inline-block rounded-chip border border-line bg-soft px-3 py-1.5 text-[11px] font-bold tracking-[0.22em] text-accent-strong uppercase motion-safe:animate-rise sm:text-xs">
             AI Skill Intelligence Platform
@@ -113,7 +115,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <div {...holdHandlers} className="lg:col-span-7">
+        <div {...holdHandlers} className="lg:col-span-7 lg:-mr-4 xl:-mr-10">
           <div className="hidden md:block">
             <HeroComposition activeIndex={activeIndex} scrollProgress={scrollYProgress} reduced={reduced} />
           </div>

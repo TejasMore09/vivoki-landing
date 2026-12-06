@@ -190,6 +190,8 @@ Pattern kept: serif headline in navy with **one italic `#168FF0` phrase**.
 - Status colours in the mockups: success `#0B7F59`, warning `#B45309`, danger `#C81E1E`.
 - On dark panels, muted white text is at least 60% opacity.
 
+**Section rhythm.** Backgrounds alternate: hero `#FAFCFF` with a drifting gradient mesh, Assess white, Practice `#F4F8FC`, Learn white, Evaluate a slightly deeper `#EBF2FB` (`soft-deep`), then the navy CTA. One or two key cards per section use the larger brand glow `shadow-glow-lg`.
+
 ### Radius
 - **12px** for cards and app windows.
 - 10px for buttons and inputs, 6px for chips (proposed, to keep a clear hierarchy).

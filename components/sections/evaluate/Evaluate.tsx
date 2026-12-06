@@ -8,7 +8,16 @@ import { InterviewerPanel } from "./InterviewerPanel";
 
 export function Evaluate() {
   return (
-    <section id="evaluate" aria-labelledby="evaluate-title" className="relative border-t border-line bg-soft">
+    <section
+      id="evaluate"
+      aria-labelledby="evaluate-title"
+      className="relative isolate border-t border-line bg-soft-deep"
+    >
+      {/* Soft highlight at the top of the deeper tint; a static background. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(60%_100%_at_50%_0%,rgb(255_255_255/0.75),transparent)]"
+      />
       <div className="container-page py-20 sm:py-24 lg:py-28">
         <SectionHeader
           id="evaluate-title"

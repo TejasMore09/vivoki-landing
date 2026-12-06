@@ -8,6 +8,8 @@ interface AppWindowProps {
   actions?: ReactNode;
   sidebar?: ReactNode;
   tone?: "light" | "dark";
+  /** Brand-blue glow instead of the neutral window shadow, for a section's key card. */
+  glow?: boolean;
   className?: string;
   bodyClassName?: string;
   children: ReactNode;
@@ -22,6 +24,7 @@ export function AppWindow({
   actions,
   sidebar,
   tone = "light",
+  glow = false,
   className,
   bodyClassName,
   children,
@@ -30,7 +33,8 @@ export function AppWindow({
   return (
     <div
       className={cn(
-        "flex flex-col overflow-hidden rounded-card border shadow-window",
+        "flex flex-col overflow-hidden rounded-card border",
+        glow ? "shadow-glow-lg" : "shadow-window",
         dark ? "border-app-line bg-app text-white" : "border-line bg-white text-navy",
         className,
       )}

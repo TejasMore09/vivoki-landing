@@ -124,7 +124,7 @@ export function CandidateReport({ className }: { className?: string }) {
   const score = verified ? readiness.week4 : readiness.week0;
 
   return (
-    <div ref={ref} className={cn("flex flex-col rounded-card border border-line bg-white shadow-card", className)}>
+    <div ref={ref} className={cn("flex flex-col rounded-card border border-line bg-white shadow-glow-lg", className)}>
       <div className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-4 sm:px-6">
         <Avatar person={persona} size="md" className="ring-0" />
         <div className="min-w-0 flex-1 leading-tight">

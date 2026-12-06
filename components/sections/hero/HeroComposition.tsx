@@ -1,8 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import { BadgeCheck, Briefcase, ClipboardCheck, Flag, GraduationCap, Sparkles } from "lucide-react";
-import { useRef, type ReactNode } from "react";
+import { useRef, type PointerEvent, type ReactNode } from "react";
 import { AppSidebar } from "@/components/mockups/AppSidebar";
 import { AppWindow } from "@/components/mockups/AppWindow";
 import { FloatingCard } from "@/components/mockups/FloatingCard";
@@ -11,6 +11,7 @@ import { ScoreRing } from "@/components/mockups/ScoreRing";
 import { Avatar } from "@/components/ui/Avatar";
 import { Chip } from "@/components/ui/Chip";
 import { useFitScale } from "@/hooks/useFitScale";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { currentModule } from "@/lib/data/learning";
 import { bandFor, company, persona, readiness, readinessDelta, stages } from "@/lib/data/persona";
 import { copilotError } from "@/lib/data/practice";
@@ -23,7 +24,13 @@ import { PracticeScreen } from "./screens/PracticeScreen";
 
 /** The composition is designed at a fixed size and scaled to fit its column. */
 const DESIGN_W = 720;
-const DESIGN_H = 600;
+const DESIGN_H = 640;
+/** Window frame in design px; satellite cards keep a clear 20px+ gap above and below it. */
+const WIN = { top: 120, left: 56, width: 608, height: 400 } as const;
+/** Resting 3D angle of the scene; the pointer adds up to ±TILT, scrolling flattens it to 0. */
+const BASE_X = 6;
+const BASE_Y = -10;
+const TILT = 4;
 
 const stageIcons: Record<Stage, ReactNode> = {
   assess: <ClipboardCheck />,
@@ -97,7 +104,8 @@ function StepBadge({ index, active }: { index: number; active: boolean }) {
   return (
     <span
       className={cn(
-        "absolute -top-2.5 -left-2.5 flex size-6 items-center justify-center rounded-full font-display text-[9px] font-bold tabular-nums ring-4 ring-hero transition-colors duration-300",
+        // z-20: the card's backdrop blur creates its own layer, which would otherwise paint over the badge.
+        "absolute -top-3 left-3 z-20 flex size-6 items-center justify-center rounded-full font-display text-[9px] font-bold tabular-nums ring-4 ring-hero transition-colors duration-300",
         active ? "bg-accent-strong text-white" : "bg-white text-subtle shadow-xs",
       )}
     >
@@ -192,15 +200,15 @@ function EvaluateCard() {
 }
 
 /**
- * Positions in design px. Cards sit in the corners and overlap only the window
- * chrome, so no live content is hidden. Clockwise loop: Assess → Practice →
- * Learn → Evaluate → (re-assess).
+ * Positions in design px. Cards sit in the bands above and below the window, never
+ * over it, so no live content is hidden. `drift` is the scroll parallax; `z` is the
+ * card's depth in front of the window. Clockwise loop: Assess → Practice → Learn → Evaluate.
  */
-const satellites: { stage: Stage; className: string; card: ReactNode; depth: number }[] = [
-  { stage: "assess", className: "left-0 top-[14px]", card: <AssessCard />, depth: -50 },
-  { stage: "practice", className: "right-0 top-[4px]", card: <PracticeCard />, depth: -80 },
-  { stage: "learn", className: "right-0 bottom-0", card: <LearnCard />, depth: -30 },
-  { stage: "evaluate", className: "left-0 bottom-[8px]", card: <EvaluateCard />, depth: -65 },
+const satellites: { stage: Stage; className: string; card: ReactNode; drift: number; z: number }[] = [
+  { stage: "assess", className: "left-[8px] top-[10px]", card: <AssessCard />, drift: -50, z: 60 },
+  { stage: "practice", className: "right-[4px] top-[4px]", card: <PracticeCard />, drift: -80, z: 40 },
+  { stage: "learn", className: "right-0 bottom-[6px]", card: <LearnCard />, drift: -30, z: 80 },
+  { stage: "evaluate", className: "left-0 bottom-0", card: <EvaluateCard />, drift: -65, z: 110 },
 ];
 
 /** Dashed loop joining the four cards; the segment leading into the active stage lights up. */
@@ -261,12 +269,37 @@ export function HeroComposition({ activeIndex, scrollProgress, reduced }: HeroCo
   const windowScale = useTransform(scrollProgress, [0, 1], [1, 1 - 0.04 * depth]);
   const windowY = useTransform(scrollProgress, [0, 1], [0, -20 * depth]);
 
+  // Pointer tilt: desktop with a fine pointer only, smoothed by a spring.
+  const canTilt = useMediaQuery("(min-width: 1024px) and (hover: hover) and (pointer: fine)") && !reduced;
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const tiltX = useSpring(pointerX, { stiffness: 120, damping: 18, mass: 0.6 });
+  const tiltY = useSpring(pointerY, { stiffness: 120, damping: 18, mass: 0.6 });
+  // Scrolling away flattens the scene to 0deg over the first half of the hero. At scroll 0 this
+  // is 1 for everyone, so the server and client first renders match.
+  const flat = useTransform(scrollProgress, (p) => (reduced ? 1 : 1 - Math.min(p / 0.5, 1)));
+  const rotateX = useTransform([tiltY, flat], ([t, f]: number[]) => (BASE_X - t * TILT) * f);
+  const rotateY = useTransform([tiltX, flat], ([t, f]: number[]) => (BASE_Y + t * TILT) * f);
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!canTilt) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    pointerX.set(((event.clientX - rect.left) / rect.width - 0.5) * 2);
+    pointerY.set(((event.clientY - rect.top) / rect.height - 0.5) * 2);
+  };
+  const onPointerLeave = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
   return (
     <div
       ref={frameRef}
       aria-hidden="true"
       className="relative w-full select-none"
       style={{ aspectRatio: `${DESIGN_W} / ${DESIGN_H}` }}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
     >
       <div
         className="absolute top-0 left-0 origin-top-left"
@@ -275,44 +308,60 @@ export function HeroComposition({ activeIndex, scrollProgress, reduced }: HeroCo
           height: DESIGN_H,
           transform: `scale(${scale ?? 1})`,
           visibility: scale === null ? "hidden" : undefined,
+          perspective: 1600,
         }}
       >
-        <JourneyLoop activeIndex={activeIndex} />
+        <motion.div className="absolute inset-0 transform-3d" style={{ rotateX, rotateY }}>
+          {/* Soft brand-blue glow sitting behind the window. */}
+          <div
+            className="pointer-events-none absolute -inset-x-10 top-[40px] bottom-[20px] rounded-full bg-[radial-gradient(closest-side,rgb(22_143_240/0.26),rgb(2_183_235/0.08)_55%,transparent)]"
+            style={{ transform: "translateZ(-80px)" }}
+          />
+          <JourneyLoop activeIndex={activeIndex} />
 
-        <motion.div
-          className="absolute top-[104px] left-[56px] h-[400px] w-[608px]"
-          style={{ scale: windowScale, y: windowY }}
-        >
           <motion.div
-            className="h-full"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            className="absolute"
+            style={{
+              top: WIN.top,
+              left: WIN.left,
+              width: WIN.width,
+              height: WIN.height,
+              scale: windowScale,
+              y: windowY,
+            }}
           >
-            <AppWindow
-              title={<>Vivoki · {company.name} workspace</>}
-              sidebar={<AppSidebar items={sidebarItems} activeId={active} />}
+            <motion.div
               className="h-full"
-              bodyClassName="flex flex-col bg-[#fafbfd]"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <WorkspaceBar stage={active} showStatus={false} />
-              <ScreenStage stage={active} />
-            </AppWindow>
+              <AppWindow
+                title={<>Vivoki · {company.name} workspace</>}
+                sidebar={<AppSidebar items={sidebarItems} activeId={active} />}
+                className="h-full"
+                bodyClassName="flex flex-col bg-[#fafbfd]"
+              >
+                <WorkspaceBar stage={active} showStatus={false} />
+                <ScreenStage stage={active} />
+              </AppWindow>
+            </motion.div>
           </motion.div>
-        </motion.div>
 
-        {satellites.map((s, i) => (
-          <Satellite
-            key={s.stage}
-            index={i}
-            active={i === activeIndex}
-            className={s.className}
-            scrollProgress={scrollProgress}
-            depth={s.depth * depth}
-          >
-            {s.card}
-          </Satellite>
-        ))}
+          {satellites.map((s, i) => (
+            <Satellite
+              key={s.stage}
+              index={i}
+              active={i === activeIndex}
+              className={s.className}
+              scrollProgress={scrollProgress}
+              drift={s.drift * depth}
+              z={s.z}
+            >
+              {s.card}
+            </Satellite>
+          ))}
+        </motion.div>
       </div>
     </div>
   );
@@ -322,15 +371,16 @@ interface SatelliteProps {
   index: number;
   active: boolean;
   className: string;
-  depth: number;
+  drift: number;
+  z: number;
   scrollProgress: MotionValue<number>;
   children: ReactNode;
 }
 
-function Satellite({ index, active, className, depth, scrollProgress, children }: SatelliteProps) {
-  const y = useTransform(scrollProgress, [0, 1], [0, depth]);
+function Satellite({ index, active, className, drift, z, scrollProgress, children }: SatelliteProps) {
+  const y = useTransform(scrollProgress, [0, 1], [0, drift]);
   return (
-    <motion.div className={cn("absolute z-10", className)} style={{ y }}>
+    <motion.div className={cn("absolute z-10", className)} style={{ y, z }}>
       <motion.div
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -339,11 +389,19 @@ function Satellite({ index, active, className, depth, scrollProgress, children }
         <motion.div
           className="relative"
           initial={false}
-          animate={{ opacity: active ? 1 : 0.82, scale: active ? 1.04 : 1 }}
+          animate={{ scale: active ? 1.04 : 1 }}
           transition={{ duration: 0.45 }}
         >
           <StepBadge index={index} active={active} />
           {children}
+          {/* Inactive cards are washed out by a pale veil, not by opacity, so the loop line behind never shows through. */}
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 rounded-card bg-hero/45"
+            initial={false}
+            animate={{ opacity: active ? 0 : 1 }}
+            transition={{ duration: 0.45 }}
+          />
         </motion.div>
       </motion.div>
     </motion.div>

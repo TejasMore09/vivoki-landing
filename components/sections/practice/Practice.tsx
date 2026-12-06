@@ -138,7 +138,7 @@ export function Practice() {
                   {env === "finance" ? (
                     <motion.div
                       aria-hidden="true"
-                      className="mt-4 select-none lg:absolute lg:-right-3 lg:-bottom-[92px] lg:z-10 lg:mt-0 lg:w-[330px] xl:-right-6"
+                      className="mt-4 select-none lg:absolute lg:right-3 lg:-bottom-[120px] lg:z-10 lg:mt-0 lg:w-[300px] xl:w-[320px] 2xl:-right-6 2xl:w-[330px]"
                       initial={false}
                       animate={replay.phase >= 4 ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
                       transition={{ duration: 0.5 }}
@@ -149,7 +149,7 @@ export function Practice() {
                 </div>
                 <SignalList
                   signals={current.signals}
-                  className={cn("mt-8", env === "finance" && "lg:mt-10 lg:pr-[340px]")}
+                  className={cn("mt-8", env === "finance" && "lg:mt-10 lg:pr-[330px] xl:pr-[350px] 2xl:pr-[340px]")}
                 />
               </motion.div>
             </AnimatePresence>
