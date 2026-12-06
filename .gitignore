@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local tooling
+.claude/
+.playwright-mcp/
+
+# the original assignment brief stays private
+docs/assignment.pdf
