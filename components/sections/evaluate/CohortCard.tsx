@@ -7,7 +7,7 @@ import { cohort, cohortReadyPct } from "@/lib/data/evaluation";
 import { company, persona } from "@/lib/data/persona";
 import { cn } from "@/lib/cn";
 
-/** Organisation lens: the same evidence rolled up across a team. */
+/** Organization lens: the same evidence rolled up across a team. */
 export function CohortCard({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
@@ -16,7 +16,7 @@ export function CohortCard({ className }: { className?: string }) {
     <div ref={ref} className={cn("rounded-card border border-line bg-white p-5 shadow-card sm:p-6", className)}>
       <div className="flex items-center justify-between gap-3">
         <p className="inline-flex items-center gap-1.5 text-[10.5px] font-bold tracking-[0.14em] text-subtle uppercase">
-          <Building className="size-3.5" aria-hidden="true" /> {company.name} · Organisation view
+          <Building className="size-3.5" aria-hidden="true" /> {company.name} · Organization view
         </p>
       </div>
       <div className="mt-3 flex items-end justify-between gap-4">

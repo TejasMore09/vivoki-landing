@@ -42,7 +42,7 @@ const stageIcons: Record<Stage, ReactNode> = {
 const stageStatus: Record<Stage, { label: string; tone: "accent" | "warn" | "success" }> = {
   assess: { label: "Week 0 · In progress", tone: "warn" },
   practice: { label: "Live sandbox", tone: "accent" },
-  learn: { label: "Personalised path", tone: "accent" },
+  learn: { label: "Personalized path", tone: "accent" },
   evaluate: { label: "Week 4 · Verified", tone: "success" },
 };
 

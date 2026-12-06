@@ -25,7 +25,7 @@ Screenshots were taken after rejecting non-essential cookies, so the consent ban
 
 **There is no Vivoki logo.** I checked `/logo.svg`, `/logo.png`, `/vivoki.svg`, `/vivoki.png`, `/vivoki-logo.*`, `/icon.*`, `/apple-icon.png`, `/apple-touch-icon.png` and the manifests: all 404. Neither the page nor the network log references any other image. Inside the product mockup, "Vivoki" appears as **plain text next to a blue rounded square with the letter "A"**: a placeholder, not a mark.
 
-## Colour
+## Color
 
 ### Tokens declared on `:root`
 
@@ -49,7 +49,7 @@ Screenshots were taken after rejecting non-essential cookies, so the consent ban
 
 The `.dark` block repeats the light values, so there is **no real dark theme**.
 
-### Other colours used directly in classes
+### Other colors used directly in classes
 
 | Hex | Where |
 |---|---|
@@ -68,7 +68,7 @@ The `.dark` block repeats the light values, so there is **no real dark theme**.
 
 ## Typography
 
-| Role | Family (computed) | Size / weight / line-height / tracking | Colour |
+| Role | Family (computed) | Size / weight / line-height / tracking | Color |
 |---|---|---|---|
 | **Hero headline (h1)** | `ui-serif, Georgia, Cambria, "Times New Roman", Times, serif` | 62px (lg), 400, 1.12 (69.44px), −1.55px (`tracking-tight`). Responsive: `text-4xl` → `sm:text-5xl` → `md:text-6xl` → `lg:text-[62px]` | `#110045` |
 | **Italic accent line** (`<span>` in h1) | same serif, *italic* | same as h1 | `#168FF0` |
@@ -80,7 +80,7 @@ The `.dark` block repeats the light values, so there is **no real dark theme**.
 
 **Loaded web fonts:** Inter 400/500/600/700/800 and Sora 700/800. **No serif web font is loaded.** The headline's `ui-serif` stack renders as **New York on Safari/macOS, Georgia on Windows Chrome, and Times-like serifs elsewhere**, so the signature headline looks different on every OS.
 
-**Pattern to keep:** serif headline in navy, with **one italic blue phrase**. This is the most recognisable part of Vivoki's identity ("Understand your AI readiness. *Build real capability.*").
+**Pattern to keep:** serif headline in navy, with **one italic blue phrase**. This is the most recognizable part of Vivoki's identity ("Understand your AI readiness. *Build real capability.*").
 
 ## Components
 
@@ -168,7 +168,7 @@ These are final and supersede the measurements above wherever they differ.
 
 Pattern kept: serif headline in navy with **one italic `#168FF0` phrase**.
 
-### Colours
+### Colors
 
 | Role | Hex |
 |---|---|
@@ -187,7 +187,7 @@ Pattern kept: serif headline in navy with **one italic `#168FF0` phrase**.
 
 - `#168FF0` stays the accent for fills, rings, bars and the large italic headline phrases (3:1 is enough for large text). Small accent text on light backgrounds, and white text on accent fills, use `#0A6FC2` (`accent-strong`).
 - Secondary text is `#666E91`.
-- Status colours in the mockups: success `#0B7F59`, warning `#B45309`, danger `#C81E1E`.
+- Status colors in the mockups: success `#0B7F59`, warning `#B45309`, danger `#C81E1E`.
 - On dark panels, muted white text is at least 60% opacity.
 
 **Section rhythm.** Backgrounds alternate: hero `#FAFCFF` with a drifting gradient mesh, Assess white, Practice `#F4F8FC`, Learn white, Evaluate a slightly deeper `#EBF2FB` (`soft-deep`), then the navy CTA. One or two key cards per section use the larger brand glow `shadow-glow-lg`.
@@ -213,6 +213,6 @@ Pattern kept: serif headline in navy with **one italic `#168FF0` phrase**.
 ### Persona
 - **Ananya Rao**, Senior Financial Analyst (FP&A) at the fictional **Halden Financial**. This is deliberately different from the current site's "Sarah Jenkins".
 
-### Labelling
+### Labeling
 - Footer note: **"Concept redesign by Tejas More · illustrative data"**.
 - The page sets `robots: { index: false }` so it is never mistaken for, or competes with, the real vivoki.ai.

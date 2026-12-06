@@ -24,7 +24,7 @@ export const assessment = {
   privacyItems: { missed: 3, total: 5 },
   feedbackPreview: {
     strength: "Strong grasp of how LLMs generate text and where they hallucinate.",
-    gap: "Shares sensitive financial data with AI tools without anonymising it first.",
+    gap: "Shares sensitive financial data with AI tools without anonymizing it first.",
     recommendation: "Data privacy in AI prompts",
   },
 } as const;

@@ -14,7 +14,7 @@ export function FloatingCard({ glow = false, tone = "light", className, children
   return (
     <div
       className={cn(
-        "rounded-card border p-3",
+        "lift rounded-card border p-3",
         tone === "dark"
           ? "border-accent/50 bg-linear-to-b from-[#15234a] to-[#0d1630] text-white"
           : "border-line bg-white/95 text-navy backdrop-blur-sm",

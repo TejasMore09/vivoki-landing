@@ -4,7 +4,7 @@ import { MeterBar } from "@/components/mockups/MeterBar";
 import { currentModule, learningPath, lessons, tutorConcept, tutorThreadShort } from "@/lib/data/learning";
 import { cn } from "@/lib/cn";
 
-/** Hero screen 3: the personalised module and the AI Tutor referencing Ananya's sandbox result. */
+/** Hero screen 3: the personalized module and the AI Tutor referencing Ananya's sandbox result. */
 export function LearnScreen({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex h-full flex-col gap-2.5">

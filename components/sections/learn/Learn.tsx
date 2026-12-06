@@ -17,7 +17,7 @@ export function Learn() {
               Every gap becomes <Accent>a learning path.</Accent>
             </>
           }
-          subline="Assessment results turn into a personalised path. Then an AI tutor teaches with the learner's own work, not generic examples."
+          subline="Assessment results turn into a personalized path. Then an AI tutor teaches with the learner's own work, not generic examples."
         />
 
         {/* Describes the decorative mockups for screen readers. */}

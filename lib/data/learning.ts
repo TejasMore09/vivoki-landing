@@ -1,7 +1,7 @@
 import type { ChatMessage, Lesson, LearningModule } from "@/lib/types";
 import { copilotError } from "./practice";
 
-/** S4 Learn: a personalised path built from the week-0 gaps. */
+/** S4 Learn: a personalized path built from the week-0 gaps. */
 
 export const learningPath = {
   title: "Responsible AI for Finance",

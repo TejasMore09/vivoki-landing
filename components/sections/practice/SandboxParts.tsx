@@ -25,10 +25,13 @@ export function ToolMenuBar({
         dark ? "border-app-line bg-app-raised text-white/55" : "border-line bg-white text-body",
       )}
     >
-      {items.map((item) => (
-        <span key={item}>{item}</span>
+      {/* Narrow screens keep the first two menu items so the right-hand label never gets cut. */}
+      {items.map((item, i) => (
+        <span key={item} className={cn("whitespace-nowrap", i > 1 && "hidden sm:inline")}>
+          {item}
+        </span>
       ))}
-      {right ? <span className="ml-auto">{right}</span> : null}
+      {right ? <span className="ml-auto shrink-0 whitespace-nowrap">{right}</span> : null}
     </div>
   );
 }
@@ -87,7 +90,7 @@ export function VivokiTaskPanel({ person, task, timeLeft, tasks, className, chil
   );
 }
 
-/** "What Vivoki scores here": the behaviours the sandbox is watching for. */
+/** "What Vivoki scores here": the behaviors the sandbox is watching for. */
 export function SignalList({ signals, className }: { signals: readonly Signal[]; className?: string }) {
   return (
     <div className={className}>

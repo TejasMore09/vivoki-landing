@@ -46,7 +46,7 @@ Every value was read from vivoki.ai's computed styles, not guessed. The full ref
 
 - **Headline font.** Their headline uses `ui-serif`, which renders as New York on a Mac, Georgia on Windows and Times elsewhere. I swapped in **Gelasio**, which has the same metrics as Georgia, so the look stays and is the same on every device. **Inter** is kept for body text and **Sora** for mockup headings, as on the live site.
 - **Colors.** Navy `#110045`, accent `#168FF0`, the app's dark sidebar `#0A1128` and their four soft tints are all kept. The near-duplicate navy `#130047` is retired.
-- **Contrast fixes (WCAG AA).** Small accent text uses a darker `#0A6FC2`. Secondary text and the mockups' status colours are darkened so all visible text reaches 4.5:1.
+- **Contrast fixes (WCAG AA).** Small accent text uses a darker `#0A6FC2`. Secondary text and the mockups' status colors are darkened so all visible text reaches 4.5:1.
 - **Logo.** There's no Vivoki logo file (I checked the usual paths). So the wordmark is set in type, followed by "by" and the real IWIL Ignite logo.
 - **Favicon and share image.** The site currently uses the default Vercel favicon. The new favicon (a Gelasio "V") and the share image are generated in code with `next/og`.
 - **Section rhythm.** Backgrounds alternate white and pale blue, Evaluate gets a deeper tint, and the page ends on a navy band. One or two key cards per section get the brand's blue glow.

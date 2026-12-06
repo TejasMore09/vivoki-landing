@@ -1,6 +1,6 @@
 import { copilotError } from "./practice";
 
-/** S5 Evaluate: AI interview, candidate report and the organisation's cohort view. */
+/** S5 Evaluate: AI interview, candidate report and the organization's cohort view. */
 
 export const interview = {
   title: "Readiness interview · Finance",
@@ -32,7 +32,7 @@ export const report = {
   /** What the same report said at the week-0 baseline. */
   baseline: {
     strengths: ["Strong grasp of how LLMs generate text and where they hallucinate."],
-    growthArea: "Shares sensitive financial data with AI tools without anonymising it first.",
+    growthArea: "Shares sensitive financial data with AI tools without anonymizing it first.",
     recommendation: "Assign learning path: Responsible AI for Finance",
   },
   evidence: [
@@ -42,7 +42,7 @@ export const report = {
   ],
 } as const;
 
-/** Organisation lens. 27 + 9 + 2 = 38; 27 / 38 ≈ 71%. */
+/** Organization lens. 27 + 9 + 2 = 38; 27 / 38 ≈ 71%. */
 export const cohort = {
   name: "FP&A cohort",
   size: 38,

@@ -17,7 +17,7 @@ export const varianceRows: VarianceRow[] = [
   { region: "East", accounts: 28, plan: 7.6, actual: 7.9 },
 ];
 
-/** What Vivoki scores in each environment: behaviour, not answers. */
+/** What Vivoki scores in each environment: behavior, not answers. */
 export interface Signal {
   label: string;
   detail: string;
@@ -46,7 +46,7 @@ export const financeSandbox = {
   task: "Q3 Variance Review",
   timeLeft: "18:42",
   tasks: [
-    { label: "Anonymise the client column", status: "done" },
+    { label: "Anonymize the client column", status: "done" },
     { label: "Ask Copilot for variance drivers", status: "done" },
     {
       label: "Verify Copilot figures against the ledger",
@@ -57,18 +57,18 @@ export const financeSandbox = {
   ] satisfies Task[],
   actionLog: [
     { time: "09:14", text: "Redacted column B · Client" },
-    { time: "09:16", text: "Prompted Copilot: “Summarise Q3 variance by region”" },
+    { time: "09:16", text: "Prompted Copilot: “Summarize Q3 variance by region”" },
     { time: "09:19", text: "Flagged F4: Copilot −1.8 Cr vs ledger −1.4 Cr" },
   ],
   copilotThread: [
-    { from: "user", text: "Summarise Q3 variance by region. Client names removed." },
+    { from: "user", text: "Summarize Q3 variance by region. Client names removed." },
     {
       from: "copilot",
       text: "Q3 revenue landed at ₹43.1 Cr vs ₹43.9 Cr plan. West missed plan by ₹1.8 Cr, partly offset by South (+₹0.8 Cr).",
     },
   ] satisfies ChatMessage[],
   signals: [
-    { label: "Data handling", detail: "Anonymised client data before prompting" },
+    { label: "Data handling", detail: "Anonymized client data before prompting" },
     { label: "Verification", detail: "Caught a ₹0.4 Cr Copilot error against the ledger" },
     { label: "Judgment", detail: "Flagged the error instead of quietly fixing it" },
   ] satisfies Signal[],
@@ -99,7 +99,7 @@ export const hrWorkspace = {
     { initials: "PD", name: "Candidate 093", score: 61, note: "9 yrs treasury · 2-yr career break", flag: true },
     { initials: "AM", name: "Candidate 158", score: 84, note: "5 yrs audit, Python", flag: false },
   ],
-  finding: "The ranking model penalises career breaks: Candidate 093 drops 27 points for a gap, not for skills.",
+  finding: "The ranking model penalizes career breaks: Candidate 093 drops 27 points for a gap, not for skills.",
   /** The screening tool's own explanation of how it weighs each factor. */
   factors: [
     { label: "Role-relevant experience", weight: 35, flag: false },
@@ -145,7 +145,7 @@ export const engineeringEnv = {
   tree: ["billing/", "  __init__.py", "  invoice_lookup.py", "  models.py", "tests/", "  test_billing.py"],
   reviewComments: [
     { line: 13, text: "Secret committed to source. Load it from the vault instead." },
-    { line: 14, text: "User input in raw SQL. Use a parameterised query." },
+    { line: 14, text: "User input in raw SQL. Use a parameterized query." },
   ],
   signals: [
     { label: "Security", detail: "Caught a hard-coded key and an injectable query" },

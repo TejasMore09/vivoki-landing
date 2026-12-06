@@ -33,7 +33,7 @@ export function AppWindow({
   return (
     <div
       className={cn(
-        "flex flex-col overflow-hidden rounded-card border",
+        "lift flex flex-col overflow-hidden rounded-card border",
         glow ? "shadow-glow-lg" : "shadow-window",
         dark ? "border-app-line bg-app text-white" : "border-line bg-white text-navy",
         className,

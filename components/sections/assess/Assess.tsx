@@ -23,7 +23,7 @@ const steps = [
   },
   {
     title: "Competency breakdown and feedback",
-    body: "Scores split across the four core AI domains, with written AI feedback. Her gap is clear: Compliance & Ethics at 48, and it becomes the first thing she practises.",
+    body: "Scores split across the four core AI domains, with written AI feedback. Her gap is clear: Compliance & Ethics at 48, and it becomes the first thing she practices.",
   },
 ] as const;
 
@@ -38,7 +38,7 @@ export function Assess() {
 
   return (
     <section id="assess" aria-labelledby="assess-title" className="relative border-t border-line bg-white">
-      <div className="container-page py-20 sm:py-24 lg:py-28">
+      <div className="container-page py-20 sm:py-24 lg:pt-28 lg:pb-16">
         {/* Desktop: steps scroll on the left, the window stays pinned on the right. */}
         <div className="hidden lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 xl:gap-20">
           <div>
@@ -62,7 +62,8 @@ export function Assess() {
           <div>
             <div className="sticky top-24 [@media(max-height:820px)]:top-[78px]" aria-hidden="true">
               {/* Short viewports: shrink with a transform so the pinned window always fits. */}
-              <div className="origin-top [@media(max-height:820px)]:scale-[0.9]">
+              {/* The negative margin gives back the height the scale removes, so the window stays pinned through step 3. */}
+              <div className="origin-top [@media(max-height:820px)]:-mb-[72px] [@media(max-height:820px)]:scale-[0.9]">
                 <AssessWindow activeStep={activeStep} barsShown={barsShown} />
               </div>
             </div>
@@ -111,8 +112,22 @@ function StepText({ index, active = true }: { index: number; active?: boolean })
       >
         0{index + 1}
       </p>
-      <h3 className="mt-1.5 font-serif text-[26px] leading-tight text-navy">{step.title}</h3>
-      <p className="mt-2.5 text-base leading-relaxed text-body">{step.body}</p>
+      <h3
+        className={cn(
+          "mt-1.5 font-serif text-[26px] leading-tight transition-colors duration-300",
+          active ? "text-navy" : "text-body",
+        )}
+      >
+        {step.title}
+      </h3>
+      <p
+        className={cn(
+          "mt-2.5 text-base leading-relaxed transition-colors duration-300",
+          active ? "text-body" : "text-subtle",
+        )}
+      >
+        {step.body}
+      </p>
     </>
   );
 }
@@ -136,13 +151,11 @@ function DesktopStep({
   return (
     <li
       ref={ref}
-      className="flex min-h-[40svh] items-center first:min-h-[30svh] first:items-start first:pt-10 last:min-h-[50svh] last:items-start last:pt-[8svh]"
+      className="flex min-h-[40svh] items-center first:min-h-[30svh] first:items-start first:pt-10 last:min-h-[48svh] last:items-start last:pt-[6svh] [@media(min-height:821px)]:last:min-h-[36svh]"
     >
+      {/* Inactive steps recede by color, not opacity, so their text keeps AA contrast. */}
       <div
-        className={cn(
-          "border-l-2 py-1 pl-6 transition-[opacity,border-color] duration-500",
-          active ? "border-accent opacity-100" : "border-line opacity-40",
-        )}
+        className={cn("border-l-2 py-1 pl-6 transition-colors duration-500", active ? "border-accent" : "border-line")}
       >
         <StepText index={index} active={active} />
       </div>
