@@ -130,7 +130,8 @@ export function CandidateReport({ className }: { className?: string }) {
         <div className="min-w-0 flex-1 leading-tight">
           <p className="text-[15px] font-bold text-navy">{persona.name}</p>
           <p className="text-[12.5px] text-subtle">
-            {report.title} · {company.name}
+            {report.title}
+            <span className="hidden sm:inline"> · {company.name}</span>
           </p>
         </div>
         <Tabs

@@ -211,7 +211,7 @@ Pattern kept: serif headline in navy with **one italic `#168FF0` phrase**.
 - Uses Gelasio TTFs (OFL) committed in `assets/fonts/`, because ImageResponse cannot read WOFF2.
 
 ### Persona
-- **Ananya Iyer**, Senior Financial Analyst (FP&A) at the fictional **Halden Financial**. This is deliberately different from the current site's "Sarah Jenkins".
+- **Ananya Rao**, Senior Financial Analyst (FP&A) at the fictional **Halden Financial**. This is deliberately different from the current site's "Sarah Jenkins".
 
 ### Labelling
 - Footer note: **"Concept redesign by Tejas More · illustrative data"**.

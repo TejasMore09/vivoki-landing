@@ -1,36 +1,159 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vivoki: from AI readiness to real capability
 
-## Getting Started
+A concept landing page for [Vivoki](https://vivoki.ai) by IWIL Ignite. Today's site presents Vivoki mainly as an assessment. This page presents it as one connected platform that **assesses** people, lets them **practice** real work, helps them **learn** what they're missing, and **evaluates** them with an AI interviewer.
 
-First, run the development server:
+**Live:** _link added once the Vercel deploy is live_ · **Repo:** [github.com/TejasMore09/vivoki-landing](https://github.com/TejasMore09/vivoki-landing)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+![Hero at 1440px: headline, journey stepper and the tilted product composition](docs/screenshots/desktop-hero.png)
+
+> Concept redesign by Tejas More. Every person, company and score on the page is illustrative. The site is set to `noindex`, so it can't be mistaken for, or compete with, the real vivoki.ai.
+
+---
+
+## Design rationale
+
+### Positioning: an evolution, not a rebrand
+
+The current site already owns two strong phrases: *AI skill intelligence* and *AI readiness*. The new page keeps both and adds what's missing, which is what happens **after** the score.
+
+- **Headline:** "From AI readiness to *real capability.*" It reads as a journey and keeps their signature pattern: a serif navy headline with one italic blue phrase.
+- **One sentence carries the whole platform.** "Assess your teams, let them practice real work in job simulations, close gaps with an AI tutor, and verify readiness with AI interviews, all on one connected platform."
+- **The page is written for buyers** (HR, L&D, hiring leads). The main CTA is "Book a demo"; "Take the free assessment" is second. Both go to the real vivoki.ai pages.
+- **No made-up social proof.** The only claims on the page are ones vivoki.ai already makes on its own page: 4 core AI domains, 75+ simulation scenarios, 40 questions in about 45 minutes, a verified certificate. There are no customer logos, testimonials or usage numbers.
+
+### One persona, one thread
+
+The brief asks for one employee followed through all four steps. Here that's **Ananya Rao**, a Senior Financial Analyst (FP&A) at the fictional **Halden Financial**, a firm rolling out an AI copilot to its finance teams. Her story goes from **62 to 81**, and every section shows one piece of evidence for it:
+
+| Step | What the visitor sees | The thread |
+|---|---|---|
+| **Assess** | Question 14 of 40: should she paste a client-level revenue export into the copilot? | Compliance & Ethics comes out lowest at **48**. Readiness index **62 · Developing**. |
+| **Practice** | A Q3 variance spreadsheet with a copilot beside it, a task checklist and an action log | The copilot says West missed plan by ₹1.8 Cr; the ledger says ₹1.4 Cr. She **flags the ₹0.4 Cr error** instead of quietly fixing it, then her CFO pushes her to send it anyway. |
+| **Learn** | A 4-week path built from her gaps, a curriculum and an AI tutor | The tutor uses **her own sandbox result** to teach "Verify → Annotate → Escalate". |
+| **Evaluate** | An AI interviewer, a verified report with a Week 0 / Week 4 toggle, and a team view | **62 → 81 · Proficient**, "Ready for copilot rollout in FP&A". 27 of 38 analysts in her team are ready. |
+
+All of this lives in typed modules under [`lib/data/`](lib/data), so no section has its own copy of a number. The readiness index is *computed* as the mean of the four domain scores in [`persona.ts`](lib/data/persona.ts), so 62 and 81 can't drift between sections. The final CTA recaps the four numbers, and they come from the same source.
+
+Practice has two more tracks, so the story isn't only about finance:
+- **HR:** Meera audits an AI-ranked shortlist that penalises career gaps.
+- **Engineering:** Karan reviews an AI-suggested function with a hard-coded key and an unsafe SQL query.
+
+### Brand decisions
+
+Every value was read from vivoki.ai's computed styles, not guessed. The full reference, with sources, is in [`docs/BRAND.md`](docs/BRAND.md). The main calls:
+
+- **Headline font.** Their headline uses `ui-serif`, which renders as New York on a Mac, Georgia on Windows and Times elsewhere. I swapped in **Gelasio**, which has the same metrics as Georgia, so the look stays and is the same on every device. **Inter** is kept for body text and **Sora** for mockup headings, as on the live site.
+- **Colours.** Navy `#110045`, accent `#168FF0`, the app's dark sidebar `#0A1128` and their four soft tints are all kept. The near-duplicate navy `#130047` is retired.
+- **Contrast fixes (WCAG AA).** Small accent text uses a darker `#0A6FC2`. Secondary text and the mockups' status colours are darkened so all visible text reaches 4.5:1.
+- **Logo.** There's no Vivoki logo file (I checked the usual paths). So the wordmark is set in type, followed by "by" and the real IWIL Ignite logo.
+- **Favicon and share image.** The site currently uses the default Vercel favicon. The new favicon (a Gelasio "V") and the share image are generated in code with `next/og`.
+- **Section rhythm.** Backgrounds alternate white and pale blue, Evaluate gets a deeper tint, and the page ends on a navy band. One or two key cards per section get the brand's blue glow.
+
+### Motion choices
+
+Motion here has to explain the product, not just decorate it. Only `transform` and `opacity` are animated. With *reduced motion* switched on, every moment below shows its finished state.
+
+| Section | Moment | Why |
+|---|---|---|
+| Hero | **Auto-cycling journey.** The stepper moves through the four steps every 3.5 s, and the app window and matching side card change with it. It pauses on hover or focus, when the hero is off screen, and when the tab is hidden. | All four steps are visible from the first frame. The cycle shows they belong to one product. |
+| Hero | **Depth.** The composition sits in a slight 3D tilt, with side cards at different depths. It tilts toward the pointer on desktop and **flattens as you scroll**. | Gives the hero presence without a 3D library. |
+| Assess | **Scroll-linked walkthrough.** The assessment window stays pinned while three steps scroll past. Each step lights up its part of the UI (question, score, breakdown). | Explains three features without three screenshots. |
+| Practice | **Task replay.** A ghost cursor redacts the client column, prompts the copilot and flags the wrong cell. The checklist ticks in step, then the CFO's message slides in. There's a "Replay task" button. | Shows that people *do the work*, not just answer questions. |
+| Learn | **Scroll-linked path.** The path's progress line fills as you scroll, and each week lights up as the line reaches it. The tutor chat plays in order. | The path reads as progress over time. |
+| Evaluate | **Week 0 → Week 4.** The report animates from baseline to verified. The score counts up in fixed-width numbers, so nothing shifts. A toggle lets you compare. | The before and after is the payoff of the whole story. |
+| Final CTA | **Recap.** The four step cards light up one after another. | Ends on the full journey in one line. |
+
+---
+
+## Screenshots
+
+### Desktop (1440px)
+
+| Assess | Practice |
+|---|---|
+| ![Assess: pinned assessment window with question, readiness index and competency breakdown](docs/screenshots/desktop-assess.png) | ![Practice: Halden Ledger sandbox with the flagged West cell, task checklist and the CFO scenario card](docs/screenshots/desktop-practice.png) |
+| **Learn** | **Evaluate** |
+| ![Learn: four-week learning path and the AI tutor window](docs/screenshots/desktop-learn.png) | ![Evaluate: AI interviewer, the verified report at week 4 and the cohort card](docs/screenshots/desktop-evaluate.png) |
+
+![Final call to action on navy with the four-step recap](docs/screenshots/desktop-cta.png)
+
+### Mobile (375px)
+
+Dense mockups get their own phone layouts instead of being shrunk. For example, the spreadsheet turns into a list of region cards, and the hero stepper becomes tabs on top of the window.
+
+<p>
+  <img src="docs/screenshots/mobile-hero.png" width="250" alt="Mobile hero with full-width CTAs and the journey tabs">
+  <img src="docs/screenshots/mobile-practice.png" width="250" alt="Mobile Practice: spreadsheet rows as cards with the flagged West row">
+  <img src="docs/screenshots/mobile-evaluate.png" width="250" alt="Mobile Evaluate: readiness report with the week toggle">
+</p>
+
+---
+
+## Accessibility and performance
+
+- **Keyboard and screen readers:**
+  - Skip link, sticky nav that highlights the current section, visible focus rings.
+  - Mobile menu: focus stays inside it, Esc closes it, the page behind doesn't scroll.
+  - Practice tabs and the report's week toggle follow the WAI-ARIA tabs pattern (arrow keys, Home/End).
+- **Contrast:** all visible text passes WCAG AA at 1440px and 375px.
+- **Reduced motion:** respected everywhere, through `MotionConfig reducedMotion="user"` plus explicit checks for the auto-cycle, parallax, tilt, replay and the background gradient.
+- **Rendering:**
+  - Every route is statically prerendered, including the icons and the share image.
+  - Mockups are HTML and inline SVG, with no images, chart libraries or 3D libraries.
+  - Fonts load through `next/font`.
+  - Mockups reserve their space, so nothing shifts as the page loads.
+- **Hydration-safe:** mock data is fixed (no `Math.random`, no `Date.now`), so the server and the browser always render the same markup.
+
+## Stack
+
+- **Next.js 16** (App Router, Turbopack), **React 19**, **TypeScript**
+- **Tailwind CSS v4**, with brand tokens defined in `@theme` in [`app/globals.css`](app/globals.css)
+- **motion** (`motion/react`) for animation
+- **lucide-react** for icons
+- **next/og** for the favicon, Apple icon and share image
+- Deployed on **Vercel**
+
+## Project structure
+
+```
+app/                 layout, page, global styles, icon / apple-icon / opengraph-image
+components/
+  layout/            Navbar, MobileMenu, Footer, Wordmark
+  ui/                Button, Chip, Avatar, Tabs (WAI-ARIA), SectionHeader
+  mockups/           AppWindow, AppSidebar, ScoreRing, MeterBar, ChatBubble,
+                     ChecklistItem, FloatingCard, GhostCursor, Waveform
+  motion/            MotionProvider, Reveal
+  sections/          hero/ assess/ practice/ learn/ evaluate/ cta/
+hooks/               useActiveSection, useAutoCycle, useMediaQuery, useFitScale
+lib/
+  data/              persona, assessment, practice, learning, evaluation (typed mock data)
+  types.ts  links.ts  og.ts  cn.ts
+assets/fonts/        TTFs for next/og (Gelasio and Geist, both SIL OFL)
+docs/                BRAND.md (brand reference), REQUIREMENTS.md, reference/ and screenshots/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mockups are built from small shared building blocks (`AppWindow`, `ScoreRing`, `MeterBar`, `ChatBubble` and so on). Each section only arranges them and passes in data. Components are `"use client"` only where they need state or motion.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run it locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+You need Node.js 20.9 or later.
 
-## Learn More
+```bash
+npm install
+npm run dev          # http://localhost:3000
+```
 
-To learn more about Next.js, take a look at the following resources:
+| Script | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build (every route is static) |
+| `npm start` | Serves the production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run format` | Prettier, with Tailwind class sorting |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Credits
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Brand values, positioning language and the IWIL Ignite logo come from [vivoki.ai](https://vivoki.ai).
+- Fonts: [Gelasio](https://github.com/SorkinType/Gelasio), Inter, Sora and Geist, all under the SIL Open Font License.
+- Persona, company, colleagues and scores are fictional.
