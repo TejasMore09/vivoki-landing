@@ -54,6 +54,14 @@ export function bandFor(score: number): Band {
   return "Emerging";
 }
 
+/** Band cut-offs on the 0–100 readiness scale, matching `bandFor`. */
+export const bands: { label: Band; from: number; to: number }[] = [
+  { label: "Emerging", from: 0, to: 50 },
+  { label: "Developing", from: 50, to: 70 },
+  { label: "Proficient", from: 70, to: 85 },
+  { label: "Advanced", from: 85, to: 100 },
+];
+
 const mean = (values: number[]) => Math.round(values.reduce((sum, v) => sum + v, 0) / values.length);
 
 /** Readiness index = mean of the four domain scores. 62 at week 0, 81 at week 4. */
