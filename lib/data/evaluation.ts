@@ -29,6 +29,12 @@ export const report = {
   ],
   growthArea: "Data classification before using vendor AI tools.",
   recommendation: "Ready for copilot rollout in FP&A",
+  /** What the same report said at the week-0 baseline. */
+  baseline: {
+    strengths: ["Strong grasp of how LLMs generate text and where they hallucinate."],
+    growthArea: "Shares sensitive financial data with AI tools without anonymising it first.",
+    recommendation: "Assign learning path: Responsible AI for Finance",
+  },
   evidence: [
     { label: "Assessment", detail: "40 questions" },
     { label: "Sandbox replay", detail: "22 min" },
