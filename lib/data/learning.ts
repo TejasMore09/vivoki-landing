@@ -8,10 +8,38 @@ export const learningPath = {
   weeks: 4,
   source: "Built from your assessment",
   modules: [
-    { title: "Data privacy in AI prompts", domainId: "compliance", status: "complete", progress: 100, week: 1, lessons: 4 },
-    { title: "Verifying AI outputs against source data", domainId: "compliance", status: "in-progress", progress: 60, week: 2, lessons: 4 },
-    { title: "Prompt patterns for variance analysis", domainId: "functional", status: "next", progress: 0, week: 3, lessons: 5 },
-    { title: "Securing financial data in AI tools", domainId: "security", status: "locked", progress: 0, week: 4, lessons: 4 },
+    {
+      title: "Data privacy in AI prompts",
+      domainId: "compliance",
+      status: "complete",
+      progress: 100,
+      week: 1,
+      lessons: 4,
+    },
+    {
+      title: "Verifying AI outputs against source data",
+      domainId: "compliance",
+      status: "in-progress",
+      progress: 60,
+      week: 2,
+      lessons: 4,
+    },
+    {
+      title: "Prompt patterns for variance analysis",
+      domainId: "functional",
+      status: "next",
+      progress: 0,
+      week: 3,
+      lessons: 5,
+    },
+    {
+      title: "Securing financial data in AI tools",
+      domainId: "security",
+      status: "locked",
+      progress: 0,
+      week: 4,
+      lessons: 4,
+    },
   ] satisfies LearningModule[],
 };
 

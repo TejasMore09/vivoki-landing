@@ -17,7 +17,15 @@ interface AppWindowProps {
  * Product window chrome. Mockups are decorative illustrations of the product,
  * so the whole window is presentational; sections describe it in text.
  */
-export function AppWindow({ title, actions, sidebar, tone = "light", className, bodyClassName, children }: AppWindowProps) {
+export function AppWindow({
+  title,
+  actions,
+  sidebar,
+  tone = "light",
+  className,
+  bodyClassName,
+  children,
+}: AppWindowProps) {
   const dark = tone === "dark";
   return (
     <div
@@ -38,7 +46,12 @@ export function AppWindow({ title, actions, sidebar, tone = "light", className, 
           <span className="size-2.5 rounded-full bg-[#ffbd2e]/80" />
           <span className="size-2.5 rounded-full bg-[#28c941]/80" />
         </div>
-        <div className={cn("min-w-0 flex-1 truncate text-center text-[11px] font-medium", dark ? "text-white/55" : "text-subtle")}>
+        <div
+          className={cn(
+            "min-w-0 flex-1 truncate text-center text-[11px] font-medium",
+            dark ? "text-white/55" : "text-subtle",
+          )}
+        >
           {title}
         </div>
         <div className="flex min-w-11 justify-end">{actions}</div>

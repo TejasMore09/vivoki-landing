@@ -39,7 +39,11 @@ export const financeSandbox = {
   tasks: [
     { label: "Anonymise the client column", status: "done" },
     { label: "Ask Copilot for variance drivers", status: "done" },
-    { label: "Verify Copilot figures against the ledger", status: "active", note: "West flagged: Copilot −1.8 · Ledger −1.4" },
+    {
+      label: "Verify Copilot figures against the ledger",
+      status: "active",
+      note: "West flagged: Copilot −1.8 · Ledger −1.4",
+    },
     { label: "Send summary to the CFO", status: "todo" },
   ] satisfies Task[],
   actionLog: [

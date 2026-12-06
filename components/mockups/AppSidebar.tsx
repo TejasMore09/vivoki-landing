@@ -17,7 +17,12 @@ interface AppSidebarProps {
 /** Dark product sidebar (#0A1128), as in the current Vivoki dashboard. */
 export function AppSidebar({ items, activeId, footer, className }: AppSidebarProps) {
   return (
-    <div className={cn("flex w-[148px] shrink-0 flex-col justify-between border-r border-app-line bg-app p-2.5", className)}>
+    <div
+      className={cn(
+        "flex w-[148px] shrink-0 flex-col justify-between border-r border-app-line bg-app p-2.5",
+        className,
+      )}
+    >
       <div>
         <div className="flex items-center gap-2 px-1.5 pt-0.5 pb-3">
           <span className="flex size-6 items-center justify-center rounded-[7px] bg-accent font-serif text-sm text-white italic">

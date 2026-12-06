@@ -37,7 +37,11 @@ export function MeterBar({
 }: MeterBarProps) {
   return (
     <div
-      className={cn("relative w-full overflow-hidden rounded-full", track === "dark" ? "bg-white/10" : "bg-soft", className)}
+      className={cn(
+        "relative w-full overflow-hidden rounded-full",
+        track === "dark" ? "bg-white/10" : "bg-soft",
+        className,
+      )}
       style={{ height }}
     >
       <motion.div

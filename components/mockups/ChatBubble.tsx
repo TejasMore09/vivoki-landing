@@ -19,7 +19,14 @@ export function ChatBubble({ from, name, avatar, tone = "light", className, chil
       {avatar}
       <div className={cn("max-w-[85%]", mine && "text-right")}>
         {name ? (
-          <p className={cn("mb-1 text-[9px] font-semibold tracking-wide uppercase", dark ? "text-white/45" : "text-subtle")}>{name}</p>
+          <p
+            className={cn(
+              "mb-1 text-[9px] font-semibold tracking-wide uppercase",
+              dark ? "text-white/45" : "text-subtle",
+            )}
+          >
+            {name}
+          </p>
         ) : null}
         <div
           className={cn(

@@ -15,14 +15,25 @@ interface ScoreRingProps {
  * Static SVG ring drawn at its final value. Entrance animation is applied by
  * the parent with transform/opacity only (no stroke animation).
  */
-export function ScoreRing({ value, size = 64, stroke = 6, tone = "light", baseline, className, label = "/100" }: ScoreRingProps) {
+export function ScoreRing({
+  value,
+  size = 64,
+  stroke = 6,
+  tone = "light",
+  baseline,
+  className,
+  label = "/100",
+}: ScoreRingProps) {
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const dash = (v: number) => `${(v / 100) * circumference} ${circumference}`;
   const dark = tone === "dark";
 
   return (
-    <div className={cn("relative inline-flex shrink-0 items-center justify-center", className)} style={{ width: size, height: size }}>
+    <div
+      className={cn("relative inline-flex shrink-0 items-center justify-center", className)}
+      style={{ width: size, height: size }}
+    >
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden="true">
         <circle
           cx={size / 2}
@@ -62,7 +73,10 @@ export function ScoreRing({ value, size = 64, stroke = 6, tone = "light", baseli
         >
           {value}
         </span>
-        <span className={cn("mt-0.5 font-medium", dark ? "text-white/50" : "text-subtle")} style={{ fontSize: Math.max(7, size * 0.12) }}>
+        <span
+          className={cn("mt-0.5 font-medium", dark ? "text-white/50" : "text-subtle")}
+          style={{ fontSize: Math.max(7, size * 0.12) }}
+        >
           {label}
         </span>
       </span>

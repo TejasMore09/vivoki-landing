@@ -21,8 +21,20 @@ export const persona: Person = {
 
 export const cast = {
   cfo: { name: "Rohan Mehta", firstName: "Rohan", initials: "RM", role: "CFO", avatarClass: "bg-navy" },
-  hr: { name: "Meera Pillai", firstName: "Meera", initials: "MP", role: "HR Business Partner", avatarClass: "bg-[#7c5cd6]" },
-  engineer: { name: "Karan Shah", firstName: "Karan", initials: "KS", role: "Backend Engineer", avatarClass: "bg-success" },
+  hr: {
+    name: "Meera Pillai",
+    firstName: "Meera",
+    initials: "MP",
+    role: "HR Business Partner",
+    avatarClass: "bg-[#7c5cd6]",
+  },
+  engineer: {
+    name: "Karan Shah",
+    firstName: "Karan",
+    initials: "KS",
+    role: "Backend Engineer",
+    avatarClass: "bg-success",
+  },
 } satisfies Record<string, Person>;
 
 /** The four capability domains Vivoki measures (names as used on vivoki.ai). */

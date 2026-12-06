@@ -40,7 +40,9 @@ export function ChecklistItem({ label, status, note, className }: ChecklistItemP
         >
           {label}
         </span>
-        {note ? <span className="mt-0.5 block text-[10px] leading-snug font-medium text-accent-strong">{note}</span> : null}
+        {note ? (
+          <span className="mt-0.5 block text-[10px] leading-snug font-medium text-accent-strong">{note}</span>
+        ) : null}
       </span>
     </li>
   );
