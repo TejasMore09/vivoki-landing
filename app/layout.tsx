@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Gelasio, Inter, Sora } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import "./globals.css";
 
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${gelasio.variable} ${inter.variable} ${sora.variable}`}>
       <body className="min-h-full bg-white font-sans text-navy antialiased">
         <MotionProvider>{children}</MotionProvider>
+        <Analytics />
       </body>
     </html>
   );
